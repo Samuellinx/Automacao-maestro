@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-451 - Splash Screen na abertura do App
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: logo-linx-smartpos
+    timeout: 20000

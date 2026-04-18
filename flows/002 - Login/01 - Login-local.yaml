@@ -1,0 +1,23 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+
+# Valida campos de login e realiza login local.
+- assertVisible:
+    id: button-usuario-login
+- tapOn:
+    id: button-usuario-login
+- eraseText
+- inputText: ${USER_LOGIN_LOCAL}
+- tapOn:
+    id: button-senha-login
+- eraseText
+- inputText: ${PASS_LOGIN_LOCAL}
+
+# Clica em entrar e confirma navegacao para o menu inicial.
+- hideKeyboard
+- tapOn:
+    id: button-entrar-login
+- waitForAnimationToEnd
+- assertVisible:
+    id: button-iniciar-atendimento

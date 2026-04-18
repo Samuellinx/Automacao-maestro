@@ -1,0 +1,12 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Altera o settings para remover validação de login
+- runFlow: "../_shared/actions/nao-solicita-login-smart.yaml"
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+
+#Valida aparição da tela inicial
+- waitForAnimationToEnd
+- assertVisible: button-iniciar-atendimento

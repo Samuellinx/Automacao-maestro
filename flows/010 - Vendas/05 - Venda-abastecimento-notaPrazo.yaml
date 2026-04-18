@@ -1,0 +1,100 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Inicia atendimento e adiciona produto no carrinho
+- tapOn:
+    id: button-iniciar-atendimento
+- assertVisible: Atendimento
+
+#Adicionacombustível do carrinho
+- assertVisible:
+    id: button-abastecimentos
+- tapOn:
+    id: button-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: button-fechar-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: abastecimentos01
+- waitForAnimationToEnd
+
+#Navega do carrinho pro paymethods
+- assertVisible: Carrinho
+- tapOn:
+    id: button-prosseguir-carrinho
+- runFlow:
+    when:
+      visible: Deseja informar um voucher de desconto?
+    commands:
+      - tapOn:
+          id: button-nao-voucher
+#Volta do vendedor pro carrinho e de novo pro vendedor adicionando o primeiro
+- runFlow:
+    when:
+      visible: Vendedor
+    commands:
+      - tapOn:
+          id: backbutton-vendedor
+- tapOn:
+    id: button-carrinho-atendimento
+- assertVisible: Carrinho
+- tapOn:
+    id: button-prosseguir-carrinho
+- runFlow:
+    when:
+      visible: Deseja informar um voucher de desconto?
+    commands:
+      - tapOn:
+          id: button-nao-voucher
+- tapOn:
+    id: operador-01
+
+#Paymethods > finalizacao de venda com nota a prazo
+- assertVisible: Valor total a pagar
+
+#chamada do fluxo de adicao de cliente dentro do fluxo de venda
+- runFlow: ../Uteis/Adicao-cliente.yaml
+
+#fluxo de venda com nota a prazo
+- tapOn: NOTA A PRAZO
+- tapOn: Efetuar pagamento
+#Rotina de regra de preço
+- runFlow:
+    when:
+      visible: Regra de Preço
+    commands:
+      - tapOn: Confirmar
+- tapOn: Confirmar
+
+- assertVisible: Assinatura
+- assertVisible:
+    id: assinar-nota-prazo
+
+# Swipes validados dentro da area de assinatura desta tela.
+- swipe:
+    start: 18%, 39%
+    end: 82%, 39%
+    duration: 120
+- swipe:
+    start: 30%, 45%
+    end: 72%, 49%
+    duration: 140
+- swipe:
+    start: 22%, 52%
+    end: 80%, 46%
+    duration: 120
+
+- tapOn: Confirmar
+- waitForAnimationToEnd
+
+#Paysucess
+- assertVisible: Sucesso!
+- tapOn: Novo Atendimento
+
+#Voltar da tela de atendimento
+- tapOn:
+    id: backbutton-atendimento

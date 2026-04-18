@@ -1,0 +1,19 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+
+#Adiciona usuario e senha invalidos
+- assertVisible: button-usuario-login
+- tapOn: button-usuario-login
+- inputText: ${USER_LOGIN_LOCAL_INVALIDO}
+- tapOn: button-senha-login
+- inputText: ${PASS_LOGIN_LOCAL_INVALIDO}
+
+#Clica em entrar
+- tapOn: button-entrar-login
+
+#Valida retorno de usuário ou senha inválidos
+- assertVisible: Nome de usuário e/ou senha inválidos!
+
+#Clica em ok na mensagem de erro
+- tapOn: OK

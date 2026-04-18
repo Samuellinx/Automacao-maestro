@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Validar navegacao de retorno apos abrir uma comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+- tapOn:
+    id: button-voltar-detalhes-comanda
+- assertVisible:
+    id: comanda-01

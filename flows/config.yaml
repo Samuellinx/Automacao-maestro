@@ -1,0 +1,11 @@
+flows:
+  - "001 - Ativacao/*.yaml"
+  - "002 - Login/*.yaml"
+  - "003 - Consulta/*.yaml"
+  - "004 - Credito/*.yaml"
+  - "005 - Sangria/*.yaml"
+  - "006 - Suprimento/*.yaml"
+  - "007 - Configuracoes/*.yaml"
+  - "008 - Menu-atendimento/*.yaml"
+  - "009 - Carrinho/*.yaml"
+  - "010 - Vendas/*.yaml"

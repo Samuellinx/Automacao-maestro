@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+- runFlow: abrir-menu-smart-order.yaml
+- tapOn:
+    id: button-produtos-menu-smart-order
+- extendedWaitUntil:
+    visible:
+      id: input-busca-produtos-smart-order
+    timeout: 20000

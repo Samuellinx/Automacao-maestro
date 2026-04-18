@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-326 - Pesquisa de produtos
+- runFlow: ../_shared/abrir-produtos.yaml
+- tapOn:
+    id: input-busca-produtos-smart-order
+- eraseText
+- inputText: AGUA
+- assertVisible:
+    id: produto-01-smart-order

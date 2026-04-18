@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Venda abastecimento cartao - 50 execucoes</title>
+  <style>
+    :root {
+      color: #172026;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+    }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f4f6f8;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d9e0e7;
+      border-radius: 8px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: #5b6875;
+      font-size: 13px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .metric {
+      border: 1px solid #d9e0e7;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .metric span {
+      color: #5b6875;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .metadata {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .metadata th {
+      width: 180px;
+      text-align: left;
+      color: #5b6875;
+      font-weight: 600;
+      padding: 6px 10px 6px 0;
+      vertical-align: top;
+    }
+    .metadata td {
+      padding: 6px 0;
+      word-break: break-word;
+    }
+    table.results {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .results th,
+    .results td {
+      border-bottom: 1px solid #d9e0e7;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .results th {
+      color: #5b6875;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.ok {
+      background: #dff4e7;
+      color: #146c2e;
+    }
+    .badge.failed {
+      background: #fde2e1;
+      color: #9f1d1d;
+    }
+    .badge.neutral {
+      background: #eef2f6;
+      color: #44515f;
+    }
+    tr.failed td {
+      background: #fff7f7;
+    }
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      main {
+        max-width: none;
+        border: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Venda abastecimento cartao - 50 execucoes</h1>
+    <p class="subtitle">Relatorio consolidado gerado ao final do loop de vendas.</p>
+
+    <section class="summary">
+      <div class="metric"><strong>50</strong><span>Planejadas</span></div>
+      <div class="metric"><strong>46</strong><span>Passaram</span></div>
+      <div class="metric"><strong>4</strong><span>Falharam</span></div>
+      <div class="metric"><strong>2h 48m 48s</strong><span>Tempo total</span></div>
+    </section>
+
+    <table class="metadata">
+      <tr><th>Fluxo</th><td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td></tr>
+      <tr><th>Setup</th><td>flows/Uteis/Setup-inteligente.yaml</td></tr>
+      <tr><th>Inicio</th><td>2026-04-17 15:01:08</td></tr>
+      <tr><th>Fim</th><td>2026-04-17 17:49:56</td></tr>
+      <tr><th>Runner args</th><td>--fast</td></tr>
+      <tr><th>Falhas</th><td>22 23 24 25</td></tr>
+    </table>
+
+    <table class="results">
+      <thead>
+        <tr>
+          <th>Etapa</th>
+          <th>Status</th>
+          <th>Inicio</th>
+          <th>Fim</th>
+          <th>Duracao</th>
+          <th>Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr class="ok">
+        <td>Preparacao</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:01:08</td>
+        <td>2026-04-17 15:05:40</td>
+        <td>4m 32s</td>
+        <td>flows/Uteis/Setup-inteligente.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 1/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:05:40</td>
+        <td>2026-04-17 15:09:08</td>
+        <td>3m 28s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 2/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:09:08</td>
+        <td>2026-04-17 15:12:27</td>
+        <td>3m 19s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 3/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:12:27</td>
+        <td>2026-04-17 15:15:44</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 4/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:15:44</td>
+        <td>2026-04-17 15:19:05</td>
+        <td>3m 21s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 5/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:19:05</td>
+        <td>2026-04-17 15:22:25</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 6/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:22:25</td>
+        <td>2026-04-17 15:25:45</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 7/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:25:45</td>
+        <td>2026-04-17 15:28:59</td>
+        <td>3m 14s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 8/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:29:00</td>
+        <td>2026-04-17 15:32:17</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 9/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:32:17</td>
+        <td>2026-04-17 15:35:35</td>
+        <td>3m 18s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 10/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:35:36</td>
+        <td>2026-04-17 15:38:56</td>
+        <td>3m 21s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 11/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:38:56</td>
+        <td>2026-04-17 15:42:16</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 12/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:42:16</td>
+        <td>2026-04-17 15:45:34</td>
+        <td>3m 18s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 13/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:45:34</td>
+        <td>2026-04-17 15:48:53</td>
+        <td>3m 19s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 14/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:48:53</td>
+        <td>2026-04-17 15:52:13</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 15/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:52:13</td>
+        <td>2026-04-17 15:55:35</td>
+        <td>3m 22s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 16/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:55:35</td>
+        <td>2026-04-17 15:58:53</td>
+        <td>3m 18s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 17/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 15:58:53</td>
+        <td>2026-04-17 16:02:10</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 18/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:02:10</td>
+        <td>2026-04-17 16:05:23</td>
+        <td>3m 13s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 19/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:05:23</td>
+        <td>2026-04-17 16:08:40</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 20/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:08:40</td>
+        <td>2026-04-17 16:11:57</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 21/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:11:57</td>
+        <td>2026-04-17 16:15:14</td>
+        <td>3m 17s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="failed">
+        <td>Execucao 22/50</td>
+        <td><span class="badge failed">FALHOU</span></td>
+        <td>2026-04-17 16:15:14</td>
+        <td>2026-04-17 16:17:43</td>
+        <td>2m 29s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="failed">
+        <td>Execucao 23/50</td>
+        <td><span class="badge failed">FALHOU</span></td>
+        <td>2026-04-17 16:17:43</td>
+        <td>2026-04-17 16:20:10</td>
+        <td>2m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="failed">
+        <td>Execucao 24/50</td>
+        <td><span class="badge failed">FALHOU</span></td>
+        <td>2026-04-17 16:20:10</td>
+        <td>2026-04-17 16:22:35</td>
+        <td>2m 25s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="failed">
+        <td>Execucao 25/50</td>
+        <td><span class="badge failed">FALHOU</span></td>
+        <td>2026-04-17 16:22:35</td>
+        <td>2026-04-17 16:25:02</td>
+        <td>2m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 26/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:25:02</td>
+        <td>2026-04-17 16:28:22</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 27/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:28:22</td>
+        <td>2026-04-17 16:31:41</td>
+        <td>3m 19s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 28/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:31:41</td>
+        <td>2026-04-17 16:35:02</td>
+        <td>3m 21s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 29/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:35:02</td>
+        <td>2026-04-17 16:38:27</td>
+        <td>3m 25s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 30/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:38:27</td>
+        <td>2026-04-17 16:41:47</td>
+        <td>3m 20s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 31/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:41:47</td>
+        <td>2026-04-17 16:45:06</td>
+        <td>3m 19s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 32/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:45:06</td>
+        <td>2026-04-17 16:48:22</td>
+        <td>3m 16s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 33/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:48:22</td>
+        <td>2026-04-17 16:51:43</td>
+        <td>3m 21s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 34/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:51:43</td>
+        <td>2026-04-17 16:55:08</td>
+        <td>3m 25s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 35/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:55:08</td>
+        <td>2026-04-17 16:58:35</td>
+        <td>3m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 36/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 16:58:35</td>
+        <td>2026-04-17 17:01:57</td>
+        <td>3m 22s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 37/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:01:57</td>
+        <td>2026-04-17 17:05:21</td>
+        <td>3m 24s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 38/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:05:21</td>
+        <td>2026-04-17 17:08:46</td>
+        <td>3m 25s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 39/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:08:46</td>
+        <td>2026-04-17 17:12:07</td>
+        <td>3m 21s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 40/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:12:07</td>
+        <td>2026-04-17 17:15:29</td>
+        <td>3m 22s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 41/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:15:29</td>
+        <td>2026-04-17 17:18:58</td>
+        <td>3m 29s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 42/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:18:58</td>
+        <td>2026-04-17 17:22:23</td>
+        <td>3m 25s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 43/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:22:23</td>
+        <td>2026-04-17 17:25:49</td>
+        <td>3m 26s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 44/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:25:49</td>
+        <td>2026-04-17 17:29:13</td>
+        <td>3m 24s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 45/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:29:14</td>
+        <td>2026-04-17 17:32:42</td>
+        <td>3m 29s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 46/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:32:42</td>
+        <td>2026-04-17 17:36:06</td>
+        <td>3m 24s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 47/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:36:06</td>
+        <td>2026-04-17 17:39:33</td>
+        <td>3m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 48/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:39:33</td>
+        <td>2026-04-17 17:43:00</td>
+        <td>3m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 49/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:43:00</td>
+        <td>2026-04-17 17:46:29</td>
+        <td>3m 28s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      <tr class="ok">
+        <td>Execucao 50/50</td>
+        <td><span class="badge ok">OK</span></td>
+        <td>2026-04-17 17:46:29</td>
+        <td>2026-04-17 17:49:56</td>
+        <td>3m 27s</td>
+        <td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td>
+      </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

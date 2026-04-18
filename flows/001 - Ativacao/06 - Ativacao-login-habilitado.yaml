@@ -1,0 +1,12 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Altera o settings para adicionar validação de login
+- runFlow: "../_shared/actions/solicita-login-smart.yaml"
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+- waitForAnimationToEnd
+
+#Valida aparição da tela de login
+- assertVisible: button-entrar-login

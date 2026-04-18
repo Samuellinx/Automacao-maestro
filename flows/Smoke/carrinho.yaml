@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+- runFlow: ../009 - Carrinho/01 - Adiciona-produto.yaml
+- runFlow: ../009 - Carrinho/02 - Adiciona-abastecimento.yaml
+- runFlow: ../009 - Carrinho/03 - Adiciona-comanda.yaml
+- runFlow: ../009 - Carrinho/04 - Limpar-carrinho.yaml

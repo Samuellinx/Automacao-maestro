@@ -1,0 +1,15 @@
+# Logs gerados localmente
+.sql-bridge.err.log
+.sql-bridge.out.log
+.runtime.env
+.runtime.env.args*.sh
+.agent.local.env
+
+# Reports gerados localmente
+reports/
+scripts/casos/
+
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*.pyo

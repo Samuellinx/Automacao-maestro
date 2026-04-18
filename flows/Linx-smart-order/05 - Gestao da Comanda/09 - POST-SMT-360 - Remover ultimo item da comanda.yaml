@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-360 - Remover ultimo item da comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID de remover item da comanda.
+- tapOn:
+    id: button-remove-item-comanda
+- tapOn:
+    id: button-confirmar-dialog

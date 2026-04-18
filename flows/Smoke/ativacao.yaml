@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/01 - Ativacao-invalida.yaml
+# SKIP: ambiente de homologacao externo indisponivel; executar isolado quando o HOST estiver ok.
+# - runFlow: ../001 - Ativacao/02 - Ativacao-homologacao.yaml
+- runFlow: ../001 - Ativacao/03 - Ativacao-Nuvem.yaml
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+- runFlow: ../001 - Ativacao/05 - Ativacao-login-desabilitado.yaml
+- runFlow: ../001 - Ativacao/06 - Ativacao-login-habilitado.yaml
+- runFlow: ../001 - Ativacao/07 - Recuperar-erro-conexao.yaml

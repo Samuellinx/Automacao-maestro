@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-327 - Lancar comanda com produto pesavel
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do produto pesavel.
+- tapOn:
+    id: button-produto-pesavel
+- tapOn:
+    id: button-valor-produto
+- assertVisible:
+    id: item-comanda-01

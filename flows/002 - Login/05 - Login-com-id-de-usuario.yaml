@@ -1,0 +1,16 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+
+#Adiciona usuario e senha com ID de usuário
+- assertVisible: button-usuario-login
+- tapOn: button-usuario-login
+- inputText: ${ID_LOGIN_LOCAL}
+- tapOn: button-senha-login
+- inputText: ${PASS_LOGIN_LOCAL}
+
+#Clica em entrar
+- tapOn: button-entrar-login
+
+#Confirma navegação para o menu inicial
+- assertVisible: button-iniciar-atendimento

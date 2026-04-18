@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Manter estado do carrinho ao navegar entre telas
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: button-voltar-pedido-smart-order
+- tapOn:
+    id: button-carrinho-produtos-smart-order
+- assertVisible:
+    id: item-pedido-01-smart-order

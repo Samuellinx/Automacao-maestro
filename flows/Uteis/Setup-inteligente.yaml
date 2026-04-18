@@ -1,0 +1,115 @@
+appId: com.smartposv2
+---
+- launchApp
+- runFlow: Recuperar-erro-conexao-se-necessario.yaml
+
+# Fecha modal de identificacao herdado de uma execucao anterior.
+- runFlow:
+    when:
+      visible:
+        id: button-fechar-identificacao-operador
+    commands:
+      - tapOn:
+          id: button-fechar-identificacao-operador
+      - waitForAnimationToEnd
+
+# Retorna para o menu quando uma execucao anterior deixa o app em tela intermediaria.
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-sangria
+    commands:
+      - tapOn:
+          id: button-voltar-sangria
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-suprimento
+    commands:
+      - tapOn:
+          id: button-voltar-suprimento
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: backbutton-credito
+    commands:
+      - tapOn:
+          id: backbutton-credito
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: backbutton-consulta
+    commands:
+      - tapOn:
+          id: backbutton-consulta
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: backbutton-atendimento
+    commands:
+      - tapOn:
+          id: backbutton-atendimento
+      - waitForAnimationToEnd
+
+# Se o app estiver na tela de login, autentica sem reativar.
+- runFlow:
+    when:
+      visible:
+        id: button-usuario-login
+    commands:
+      - tapOn:
+          id: button-usuario-login
+      - eraseText
+      - inputText: ${USER_LOGIN_LOCAL}
+      - tapOn:
+          id: button-senha-login
+      - eraseText
+      - inputText: ${PASS_LOGIN_LOCAL}
+      - hideKeyboard
+      - tapOn:
+          id: button-entrar-login
+      - waitForAnimationToEnd
+
+# Se o app estiver desativado, ativa no ambiente local e autentica.
+- runFlow:
+    when:
+      visible:
+        id: input-cnpj-ativacao
+    commands:
+      - runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+      - extendedWaitUntil:
+          visible:
+            id: button-usuario-login
+          timeout: 30000
+      - tapOn:
+          id: button-usuario-login
+      - eraseText
+      - inputText: ${USER_LOGIN_LOCAL}
+      - tapOn:
+          id: button-senha-login
+      - eraseText
+      - inputText: ${PASS_LOGIN_LOCAL}
+      - hideKeyboard
+      - tapOn:
+          id: button-entrar-login
+      - waitForAnimationToEnd
+
+# Fallback para telas intermediarias fora do menu.
+- runFlow:
+    when:
+      notVisible:
+        id: button-iniciar-atendimento
+    commands:
+      - runFlow: ../002 - Login/01 - Login-local.yaml
+
+- runFlow: Recuperar-erro-conexao-se-necessario.yaml
+- assertVisible:
+    id: button-iniciar-atendimento

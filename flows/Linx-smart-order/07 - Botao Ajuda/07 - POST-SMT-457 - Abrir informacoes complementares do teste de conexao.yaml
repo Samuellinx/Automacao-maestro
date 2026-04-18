@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-457 - Abrir informacoes complementares do teste de conexao
+- runFlow: ../_shared/abrir-ajuda.yaml
+- tapOn:
+    id: button-testes-conexão
+- tapOn:
+    id: button-info-teste-conexao
+- assertVisible:
+    id: backbutton-mais-informacoes

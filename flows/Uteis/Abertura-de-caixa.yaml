@@ -1,0 +1,3 @@
+appId: com.smartposv2
+---
+- runFlow: "../_shared/actions/abertura-caixa.yaml"

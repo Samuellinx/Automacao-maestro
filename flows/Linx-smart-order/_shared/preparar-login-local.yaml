@@ -1,0 +1,37 @@
+appId: com.smartposv2
+---
+# Inicia o app limpo, ativa em conexao local e para na tela de login.
+- runFlow: preparar-ambiente-smart-order.yaml
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: input-cnpj-ativacao
+    timeout: 20000
+- tapOn:
+    id: input-cnpj-ativacao
+- eraseText
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: input-ip-estacao
+- eraseText
+- inputText: ${IP_LOCAL}
+- tapOn:
+    id: input-porta-estacao
+- eraseText
+- inputText: ${PORTA_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-voltar-configuracoes-third-step
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: button-conectar
+- runFlow: ../../Uteis/Recuperar-erro-conexao-se-necessario.yaml
+- extendedWaitUntil:
+    visible:
+      id: button-usuario-login
+    timeout: 30000

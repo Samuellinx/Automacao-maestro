@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-327 - Realizar pre-fechamento de uma comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do botao de pre-fechamento.
+- tapOn:
+    id: button-pre-fechar-comanda
+- waitForAnimationToEnd

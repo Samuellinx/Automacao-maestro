@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-309 - Reabrir comanda pre-fechada
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- tapOn:
+    id: comanda-01
+# TODO: confirmar no app o testID do botao de reabrir comanda.
+- tapOn:
+    id: button-reabrir-comanda
+- tapOn:
+    id: button-confirmar-dialog

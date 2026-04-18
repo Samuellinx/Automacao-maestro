@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Paginacao aba produtos
+- runFlow: ../_shared/abrir-produtos.yaml
+- scrollUntilVisible:
+    element:
+      id: busca-produtos-smart-order-button-proxima-pagina
+    direction: DOWN
+- assertVisible:
+    id: busca-produtos-smart-order-button-proxima-pagina

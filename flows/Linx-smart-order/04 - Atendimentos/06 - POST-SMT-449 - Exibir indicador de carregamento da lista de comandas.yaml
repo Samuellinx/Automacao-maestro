@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Exibir indicador de carregamento da lista de comandas
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- assertVisible:
+    id: container-comandas-atendimento

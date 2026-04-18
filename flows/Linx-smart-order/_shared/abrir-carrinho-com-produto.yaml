@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+- runFlow: abrir-produtos.yaml
+- tapOn:
+    id: produto-01-smart-order-button-add
+- tapOn:
+    id: button-carrinho-produtos-smart-order
+- extendedWaitUntil:
+    visible:
+      id: title-pedido-smart-order
+    timeout: 20000

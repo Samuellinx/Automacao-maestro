@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Reverter alteracoes
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do botao de reverter alteracoes.
+- tapOn:
+    id: button-reverter-alteracoes-comanda
+- tapOn:
+    id: button-confirmar-dialog

@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+- runFlow: abrir-atendimentos.yaml
+- tapOn:
+    id: comanda-01
+- extendedWaitUntil:
+    visible:
+      id: button-voltar-detalhes-comanda
+    timeout: 20000

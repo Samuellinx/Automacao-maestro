@@ -1,0 +1,6 @@
+appId: com.smartposv2
+env:
+  ACTIONS: "DesabilitaAgrupamentoCxSenha"
+---
+- runScript:
+    file: ../../../scripts/maestro/run_autosystem_actions.js

@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-495 - Validar exibicao de loading durante transicao de telas
+- runFlow: ../_shared/abrir-menu-smart-order.yaml
+- tapOn:
+    id: button-produtos-menu-smart-order
+- extendedWaitUntil:
+    visible:
+      id: input-busca-produtos-smart-order
+    timeout: 20000

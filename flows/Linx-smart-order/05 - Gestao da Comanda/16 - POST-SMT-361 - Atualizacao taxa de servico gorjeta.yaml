@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-361 - Atualizacao taxa de servico/gorjeta
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do campo de taxa de servico.
+- tapOn:
+    id: input-taxa-servico-comanda
+- eraseText
+- inputText: "10"
+- assertVisible:
+    id: value-total-comanda

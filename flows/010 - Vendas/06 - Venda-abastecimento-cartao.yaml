@@ -1,0 +1,50 @@
+appId: com.smartposv2
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: button-iniciar-atendimento
+    timeout: 60000
+
+- tapOn:
+    id: button-iniciar-atendimento
+- tapOn:
+    id: button-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: button-fechar-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: abastecimentos01
+- waitForAnimationToEnd
+
+- tapOn:
+    id: button-prosseguir-carrinho
+- runFlow:
+    when:
+      visible: Deseja informar um voucher de desconto?
+    commands:
+      - tapOn:
+          id: button-nao-voucher
+- runFlow:
+    when:
+      visible: Vendedor
+    commands:
+      - tapOn:
+          id: operador-01
+
+- assertVisible: Valor total a pagar
+- tapOn: DÉBITO
+- tapOn:
+    id: button-efetua-pagamento
+- extendedWaitUntil:
+    visible: Aproxime, insira ou passe o cartão.
+    timeout: 20000
+- extendedWaitUntil:
+    visible: Sucesso!
+    timeout: 60000
+- tapOn: Novo Atendimento
+- tapOn:
+    id: backbutton-atendimento

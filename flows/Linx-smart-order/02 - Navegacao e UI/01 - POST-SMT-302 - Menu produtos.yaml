@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-302 - Menu produtos
+- runFlow: ../_shared/abrir-produtos.yaml
+- assertVisible:
+    id: input-busca-produtos-smart-order

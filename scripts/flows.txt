@@ -1,0 +1,119 @@
+ACTIONS
+- runFlow: ../_shared/actions/abertura-caixa.yaml
+- runFlow: ../_shared/actions/ativa-produtos-sem-ean.yaml
+- runFlow: ../_shared/actions/ativa-regrade-preco.yaml
+- runFlow: ../_shared/actions/baixa-combustivel-data-desabilitado.yaml
+- runFlow: ../_shared/actions/baixa-combustivel-data-habilitado.yaml
+- runFlow: ../_shared/actions/bloqueio-regrade-preco.yaml
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx-senha.yaml
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx.yaml
+- runFlow: ../_shared/actions/desabilita-combustivel.yaml
+- runFlow: ../_shared/actions/desabilita-forma-outras.yaml
+- runFlow: ../_shared/actions/desabilita-forma-pagto-dinheiro.yaml
+- runFlow: ../_shared/actions/desabilita-forma-pagto-prazo.yaml
+- runFlow: ../_shared/actions/desabilita-produtos.yaml
+- runFlow: ../_shared/actions/desativa-produtos-sem-ean.yaml
+- runFlow: ../_shared/actions/estoque-negativo-produto-nao.yaml
+- runFlow: ../_shared/actions/estoque-negativo-produto-sim.yaml
+- runFlow: ../_shared/actions/fechamento-caixa.yaml
+- runFlow: ../_shared/actions/habilita-agrupamento-cx-senha.yaml
+- runFlow: ../_shared/actions/habilita-agrupamento-cx.yaml
+- runFlow: ../_shared/actions/habilita-combustivel.yaml
+- runFlow: ../_shared/actions/habilita-forma-outras-pix.yaml
+- runFlow: ../_shared/actions/habilita-forma-pagto-dinheiro.yaml
+- runFlow: ../_shared/actions/habilita-forma-pagto-qr-linx.yaml
+- runFlow: ../_shared/actions/habilita-formas-pagtos.yaml
+- runFlow: ../_shared/actions/habilita-produtos.yaml
+- runFlow: ../_shared/actions/inserir-combustivel.yaml
+- runFlow: ../_shared/actions/nao-permite-estoque-negativo.yaml
+- runFlow: ../_shared/actions/nao-solicita-login-smart.yaml
+- runFlow: ../_shared/actions/permite-estoque-negativo.yaml
+- runFlow: ../_shared/actions/restart-smartpos.yaml
+- runFlow: ../_shared/actions/solicita-login-smart.yaml
+
+CASOS_DE_TESTE
+[001 - Ativacao]
+- runFlow: ../001 - Ativacao/01 - Ativacao-invalida.yaml
+- runFlow: ../001 - Ativacao/02 - Ativacao-homologacao.yaml
+- runFlow: ../001 - Ativacao/03 - Ativacao-Nuvem.yaml
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+- runFlow: ../001 - Ativacao/05 - Ativacao-login-desabilitado.yaml
+- runFlow: ../001 - Ativacao/06 - Ativacao-login-habilitado.yaml
+
+[002 - Login]
+- runFlow: ../002 - Login/01 - Login-local.yaml
+- runFlow: ../002 - Login/02 - Opcao-nao-estou-conseguindo-acessar.yaml
+- runFlow: ../002 - Login/03 - Login-nuvem.yaml
+- runFlow: ../002 - Login/04 - Login-com-usuario-invalido.yaml
+- runFlow: ../002 - Login/05 - Login-com-id-de-usuario.yaml
+- runFlow: ../002 - Login/06 - Realizar-logoff.yaml
+
+[003 - Consulta]
+- runFlow: ../003 - Consulta/01 - Consulta-vendas.yaml
+- runFlow: ../003 - Consulta/02 - Consulta-produtos-listagem.yaml
+- runFlow: ../003 - Consulta/03 - Consulta-produtos-busca.yaml
+
+[004 - Credito]
+- runFlow: ../004 - Credito/01 - Credito-acesso-tela.yaml
+- runFlow: ../004 - Credito/02 - Credito-busca-clientes-encontrados.yaml
+- runFlow: ../004 - Credito/03 - Credito-consulta-detalhes-cliente.yaml
+- runFlow: ../004 - Credito/04 - Credito-motoristas-listagem.yaml
+- runFlow: ../004 - Credito/05 - Credito-limites-motorista.yaml
+
+[005 - Sangria]
+- runFlow: ../005 - Sangria/01 - Sangria-completa.yaml
+- runFlow: ../005 - Sangria/02 - Sangria-sem-valor.yaml
+
+[006 - Suprimento]
+- runFlow: ../006 - Suprimento/01 - Suprimento-completo.yaml
+- runFlow: ../006 - Suprimento/02 - Suprimento-sem-valor.yaml
+
+[007 - Configuracoes]
+- runFlow: ../007 - Configuracoes/01 - Reconfigurar.yaml
+
+[008 - Menu-atendimento]
+- runFlow: ../008 - Menu-atendimento/01 - Loading-bicos-abastecimentos.yaml
+- runFlow: ../008 - Menu-atendimento/02 - Login-caixa-agrupado.yaml
+- runFlow: ../008 - Menu-atendimento/03 - Login-caixa-agrupado-senha.yaml
+
+[009 - Carrinho]
+- runFlow: ../009 - Carrinho/01 - Adiciona-produto.yaml
+- runFlow: ../009 - Carrinho/02 - Adiciona-abastecimento.yaml
+- runFlow: ../009 - Carrinho/03 - Adiciona-comanda.yaml
+- runFlow: ../009 - Carrinho/04 - Limpar-carrinho.yaml
+
+[010 - Vendas]
+- runFlow: ../010 - Vendas/01 - Venda-produto-dinheiro.yaml
+- runFlow: ../010 - Vendas/02 - Venda-produto-cliente.yaml
+- runFlow: ../010 - Vendas/03 - Venda-produto-notaPrazo.yaml
+- runFlow: ../010 - Vendas/04 - Venda-abastecimento-dinheiro.yaml
+- runFlow: ../010 - Vendas/05 - Venda-abastecimento-notaPrazo.yaml
+
+SUITES
+- runFlow: ../Smoke/ativacao.yaml
+- runFlow: ../Smoke/login.yaml
+- runFlow: ../Smoke/consulta.yaml
+- runFlow: ../Smoke/credito.yaml
+- runFlow: ../Smoke/sangria.yaml
+- runFlow: ../Smoke/suprimento.yaml
+- runFlow: ../Smoke/configuracoes.yaml
+- runFlow: ../Smoke/menu-atendimento.yaml
+- runFlow: ../Smoke/carrinho.yaml
+- runFlow: ../Smoke/vendas.yaml
+- runFlow: ../Smoke/regressivo.yaml
+
+UTEIS
+- runFlow: ../Uteis/Abertura-de-caixa.yaml
+- runFlow: ../Uteis/Adicao-cliente.yaml
+- runFlow: ../Uteis/clearState.yaml
+- runFlow: ../Uteis/Fechamento-de-caixa.yaml
+- runFlow: ../Uteis/Menu-ajuda.yaml
+- runFlow: ../Uteis/Reset.yaml
+- runFlow: ../Uteis/Setup-inteligente.yaml
+- runFlow: ../Uteis/Timeout-conexao.yaml
+
+SHARED
+- runFlow: ../_shared/sql-runner.yaml
+
+CONFIG
+- runFlow: ../config.yaml

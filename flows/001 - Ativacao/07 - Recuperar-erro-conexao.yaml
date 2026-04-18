@@ -1,0 +1,75 @@
+appId: com.smartposv2
+---
+# Valida recuperacao da tela de erro de conexao usando IP invalido e restaurando IP local.
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible:
+      id: input-cnpj-ativacao
+    timeout: 20000
+
+- tapOn:
+    id: input-cnpj-ativacao
+- eraseText
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+
+- tapOn:
+    id: input-ip-estacao
+- eraseText
+- inputText: ${IP_LOCAL_ERRADO}
+- tapOn:
+    id: input-porta-estacao
+- eraseText
+- inputText: ${PORTA_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-voltar-configuracoes-third-step
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: button-conectar
+
+- extendedWaitUntil:
+    visible: "Desculpe, não foi possível conectar ao serviço de integração."
+    timeout: 30000
+
+# Valida que o helper atua na tela de erro.
+- runFlow: ../Uteis/Recuperar-erro-conexao.yaml
+- extendedWaitUntil:
+    visible:
+      id: button-ativar
+    timeout: 30000
+
+# Corrige o IP e reconecta.
+- tapOn:
+    id: button-ativar
+- extendedWaitUntil:
+    visible:
+      id: input-ip-estacao
+    timeout: 10000
+- tapOn:
+    id: input-ip-estacao
+- eraseText
+- inputText: ${IP_LOCAL}
+- tapOn:
+    id: input-porta-estacao
+- eraseText
+- inputText: ${PORTA_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-voltar-configuracoes-third-step
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: button-conectar
+
+- extendedWaitUntil:
+    visible:
+      id: button-usuario-login
+    timeout: 30000

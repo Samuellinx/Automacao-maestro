@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-329 - Editar comanda com pesavel
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID de editar item/comanda pesavel.
+- tapOn:
+    id: button-editar-comanda
+- assertVisible:
+    id: item-comanda-01

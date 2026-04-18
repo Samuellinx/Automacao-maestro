@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-358 - Cancelar comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do botao de cancelar comanda.
+- tapOn:
+    id: button-cancelar-comanda
+- tapOn:
+    id: button-confirmar-dialog

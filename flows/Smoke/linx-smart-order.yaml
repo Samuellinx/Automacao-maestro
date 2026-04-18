@@ -1,0 +1,45 @@
+appId: com.smartposv2
+---
+- runFlow: ../Linx Smart Order/01 - Inicializacao/01 - POST-SMT-451 - Splash Screen na abertura do App.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/02 - POST-SMT-447 - Realizar logoff.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/03 - POST-SMT-449 - Realizar login.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/04 - POST-SMT-449 - Login com usuario invalido.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/05 - POST-SMT-449 - Login com senha incorreta.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/06 - POST-SMT-442 - Login sem conexao com internet.yaml
+- runFlow: ../Linx Smart Order/01 - Inicializacao/07 - POST-SMT-449 - Manter sessao do usuario ao reabrir o aplicativo.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/01 - POST-SMT-302 - Menu produtos.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/02 - POST-SMT-302 - Menu liberacao.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/03 - POST-SMT-302 - Menu atendimentos.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/04 - POST-SMT-208 - Validar navegacao sequencial entre modulos principais.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/05 - POST-SMT-449 - Validar area de toque dos botoes e menus principais.yaml
+- runFlow: ../Linx Smart Order/02 - Navegacao e UI/06 - POST-SMT-495 - Validar exibicao de loading durante transicao de telas.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/01 - POST-SMT-326 - Pesquisa de produtos.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/02 - POST-SMT-359 - Pesquisa de produtos pela camera.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/03 - POST-SMT-359 - Paginacao aba produtos.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/04 - POST-SMT-448 - Adicionar produto sem comanda selecionada.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/05 - POST-SMT-448 - Remover comanda e validar bloqueio do botao prosseguir.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/06 - POST-SMT-448 - Adicionar produto ao carrinho.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/07 - POST-SMT-443 - Alterar quantidade do item no carrinho.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/08 - POST-SMT-448 - Remover item do carrinho.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/09 - POST-SMT-448 - Exibir carrinho vazio apos remocao de todos os itens.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/10 - POST-SMT-448 - Selecionar comanda apos ja existir produto no carrinho.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/11 - POST-SMT-448 - Atualizar total do carrinho ao alterar quantidade.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/12 - POST-SMT-448 - Manter estado do carrinho ao navegar entre telas.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/13 - POST-SMT-448 - Duplo clique botao prosseguir.yaml
+- runFlow: ../Linx Smart Order/03 - Produtos/14 - POST-SMT-459 - Limpar itens do carrinho pelo botao Limpar pedido.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/01 - POST-SMT-327 - Pesquisa de comandas.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/02 - POST-SMT-359 - Paginacao aba atendimentos.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/03 - POST-SMT-359 - Pesquisa de comandas pela camera.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/04 - POST-SMT-449 - Exibir lista de comandas ao acessar Atendimentos.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/06 - POST-SMT-449 - Exibir indicador de carregamento da lista de comandas.yaml
+- runFlow: ../Linx Smart Order/04 - Atendimentos/07 - POST-SMT-449 - Validar navegacao de retorno apos abrir uma comanda.yaml
+- runFlow: ../Linx Smart Order/05 - Gestao da Comanda/06 - POST-SMT-458 - Horario de lancamento dos itens na comanda.yaml
+- runFlow: ../Linx Smart Order/05 - Gestao da Comanda/14 - POST-SMT-365 - Visualizacao campo local.yaml
+- runFlow: ../Linx Smart Order/05 - Gestao da Comanda/15 - POST-SMT-360 - Vendedor padrao da comanda.yaml
+- runFlow: ../Linx Smart Order/07 - Botao Ajuda/03 - POST-SMT-276 - Sobre.yaml
+- runFlow: ../Linx Smart Order/07 - Botao Ajuda/04 - POST-SMT-276 - Termos de uso e politica de privacidade.yaml
+- runFlow: ../Linx Smart Order/07 - Botao Ajuda/05 - POST-SMT-405 - Acessar a tela Central de Ajuda.yaml
+- runFlow: ../Linx Smart Order/07 - Botao Ajuda/06 - POST-SMT-450 - Abrir teste de conexao.yaml
+- runFlow: ../Linx Smart Order/07 - Botao Ajuda/07 - POST-SMT-457 - Abrir informacoes complementares do teste de conexao.yaml
+- runFlow: ../Linx Smart Order/08 - Liberacao/01 - POST-SMT-403 - Menu liberacao.yaml
+- runFlow: ../Linx Smart Order/08 - Liberacao/02 - POST-SMT-404 - Pesquisa de comandas.yaml

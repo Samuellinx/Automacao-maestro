@@ -1,0 +1,7 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Pesquisa de produtos pela camera
+- runFlow: ../_shared/abrir-produtos.yaml
+- tapOn:
+    id: button-camera
+- waitForAnimationToEnd

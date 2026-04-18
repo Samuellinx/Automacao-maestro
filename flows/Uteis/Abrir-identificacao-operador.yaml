@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+- tapOn:
+    id: button-iniciar-atendimento
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      id: handle-identificacao-operador
+    timeout: 10000

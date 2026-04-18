@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-365 - Visualizacao campo local
+- runFlow: ../_shared/abrir-comanda.yaml
+- assertVisible:
+    id: table-detalhes-comanda-item-2-title
+- assertVisible:
+    id: table-detalhes-comanda-item-2-value

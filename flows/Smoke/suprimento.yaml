@@ -1,0 +1,4 @@
+appId: com.smartposv2
+---
+- runFlow: ../006 - Suprimento/01 - Suprimento-completo.yaml
+- runFlow: ../006 - Suprimento/02 - Suprimento-sem-valor.yaml

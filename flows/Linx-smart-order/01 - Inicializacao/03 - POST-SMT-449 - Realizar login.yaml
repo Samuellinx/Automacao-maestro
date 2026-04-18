@@ -1,0 +1,18 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Realizar login
+- runFlow: ../_shared/preparar-login-local.yaml
+- tapOn:
+    id: button-usuario-login
+- eraseText
+- inputText: ${USER_LOGIN_LOCAL}
+- tapOn:
+    id: button-senha-login
+- eraseText
+- inputText: ${PASS_LOGIN_LOCAL}
+- tapOn:
+    id: button-entrar-login
+- extendedWaitUntil:
+    visible:
+      id: button-iniciar-atendimento
+    timeout: 20000

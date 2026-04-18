@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-406 - Liberar Saida
+- runFlow: ../_shared/abrir-liberacao.yaml
+- tapOn:
+    id: comanda-01
+# TODO: confirmar no app o testID do botao "Liberar saida".
+- tapOn:
+    id: button-liberar-saida
+- tapOn:
+    id: button-confirmar-dialog

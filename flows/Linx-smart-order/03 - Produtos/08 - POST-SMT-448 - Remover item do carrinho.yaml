@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Remover item do carrinho
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: item-pedido-01-smart-order-button-remover
+- tapOn: Sim
+- assertNotVisible:
+    id: item-pedido-01-smart-order

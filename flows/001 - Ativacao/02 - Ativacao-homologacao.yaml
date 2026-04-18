@@ -1,0 +1,54 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Valida exibição da tela de ativação e clica 10x no logo da linx para acessar ambiente de homologação
+- assertVisible:
+    id: button-ativar
+- repeat:
+    times: 10
+    commands:
+      - tapOn:
+          id: logo-linx-smartpos
+
+- assertVisible: Autorização
+
+#Clica em voltar para tela de ativação
+- tapOn:
+    id: button-voltar-autorizacao-first-step
+
+#Clica 10 x no logo novamente para acessar ambiente de homologação
+- repeat:
+    times: 10
+    commands:
+      - tapOn:
+          id: logo-linx-smartpos
+
+#Adiciona a senha do ambiente de homologação
+- tapOn:
+    id: input-senha-autorizacao
+- inputText: ${PASS_HOMOLOGACAO}
+
+#Clica em validar acesso para confirmar acesso ao ambiente de homologação
+- tapOn:
+    id: button-validar-acesso
+- waitForAnimationToEnd
+
+
+#Adiciona CNPJ e faz a ativação do ambiente de homologação
+- tapOn:
+    id: input-cnpj-ativacao
+- eraseText
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- assertVisible:
+    id: button-conexao-homologacao
+- tapOn:
+    id: button-conexao-homologacao
+- extendedWaitUntil:
+    visible:
+      id: button-iniciar-atendimento
+    timeout: 60000

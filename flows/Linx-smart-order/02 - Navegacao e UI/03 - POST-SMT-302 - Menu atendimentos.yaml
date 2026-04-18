@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-302 - Menu atendimentos
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- assertVisible:
+    id: comanda-01

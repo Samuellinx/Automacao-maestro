@@ -1,0 +1,23 @@
+appId: com.smartposv2
+---
+#Aguarda tela de ativação local
+- extendedWaitUntil:
+    visible: input-cnpj-ativacao
+    timeout: 20000
+
+#Adiciona o CNPJ local
+- tapOn: input-cnpj-ativacao
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn: button-ativar
+
+#Adiciona IP e porta do servidor local
+- tapOn: input-ip-estacao
+- inputText: ${IP_LOCAL_ERRADO}
+- tapOn: input-porta-estacao
+- inputText: ${PORTA_LOCAL}
+
+- assertVisible: Desculpe, não foi possível conectar ao serviço de integração.
+- tapOn: button-ajuda
+
+- runFlow: ../Uteis/Menu-ajuda.yaml

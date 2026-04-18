@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+- runFlow: ../002 - Login/01 - Login-local.yaml
+- runFlow: ../002 - Login/02 - Opcao-nao-estou-conseguindo-acessar.yaml
+- runFlow: ../002 - Login/03 - Login-nuvem.yaml
+- runFlow: ../002 - Login/04 - Login-com-usuario-invalido.yaml
+- runFlow: ../002 - Login/05 - Login-com-id-de-usuario.yaml
+- runFlow: ../002 - Login/06 - Realizar-logoff.yaml

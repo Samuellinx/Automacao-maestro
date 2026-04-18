@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-450 - Abrir teste de conexao
+- runFlow: ../_shared/abrir-ajuda.yaml
+- tapOn:
+    id: button-testes-conexão
+- assertVisible:
+    id: button-teste-conexao-internet

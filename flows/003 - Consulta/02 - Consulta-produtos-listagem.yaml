@@ -1,0 +1,20 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+#Acessa tela de consulta de vendas
+- tapOn: button-consulta
+- assertVisible: Consulta
+
+#Navega para aba de consulta de produtos
+- tapOn: consulta-produtos
+- assertVisible: consulta-produtos
+
+#Valida a aparição do primeiro item da lista 
+- extendedWaitUntil:
+    visible: produto-consulta-01
+    timeout: 5000
+- assertVisible: produto-consulta-01
+
+#Navega de volta para o menu inicial
+- tapOn:
+    id: backbutton-consulta

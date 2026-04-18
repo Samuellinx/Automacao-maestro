@@ -1,0 +1,33 @@
+appId: com.smartposv2
+---
+# POST-SMT-442 - Login sem conexao com internet
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: input-cnpj-ativacao
+    timeout: 20000
+- tapOn:
+    id: input-cnpj-ativacao
+- eraseText
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: input-ip-estacao
+- eraseText
+- inputText: ${IP_LOCAL_ERRADO}
+- tapOn:
+    id: input-porta-estacao
+- eraseText
+- inputText: ${PORTA_LOCAL}
+- tapOn:
+    id: button-voltar-configuracoes-third-step
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: button-conectar
+- assertVisible:
+    id: button-conectar

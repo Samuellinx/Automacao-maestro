@@ -1,0 +1,7 @@
+appId: com.smartposv2
+---
+- runFlow: ../010 - Vendas/01 - Venda-produto-dinheiro.yaml
+- runFlow: ../010 - Vendas/02 - Venda-produto-cliente.yaml
+- runFlow: ../010 - Vendas/03 - Venda-produto-notaPrazo.yaml
+- runFlow: ../010 - Vendas/04 - Venda-abastecimento-dinheiro.yaml
+- runFlow: ../010 - Vendas/05 - Venda-abastecimento-notaPrazo.yaml

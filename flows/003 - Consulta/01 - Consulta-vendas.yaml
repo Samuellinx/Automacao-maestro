@@ -1,0 +1,16 @@
+appId: com.smartposv2
+---
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx.yaml
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx-senha.yaml
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Acessa tela de consulta de vendas
+- tapOn: button-consulta
+
+#Valida informações da tela
+- assertVisible: Consulta
+- assertVisible: consulta-vendas
+- assertVisible: consulta-produtos
+- assertVisible: button-camera
+- tapOn:
+    id: backbutton-consulta

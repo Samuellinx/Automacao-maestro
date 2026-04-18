@@ -1,0 +1,3 @@
+appId: com.smartposv2
+---
+- runFlow: ../007 - Configuracoes/01 - Reconfigurar.yaml

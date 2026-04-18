@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-354 - Transferencia de produtos entre comandas
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app os testIDs da transferencia de produtos.
+- tapOn:
+    id: button-transferir-produtos
+- tapOn:
+    id: comanda-02
+- tapOn:
+    id: button-confirmar-dialog

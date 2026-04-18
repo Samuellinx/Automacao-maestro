@@ -1,0 +1,44 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+# Acessa menu configuracoes, volta para a tela inicial e acessa novamente.
+- tapOn:
+    id: button-configuracoes
+- assertVisible:
+    id: title-configuracoes-cliente
+- tapOn:
+    id: backbutton-configuracoes-cliente
+- tapOn:
+    id: button-configuracoes
+
+# Clica para reconfigurar, valida modal de reconfiguracao e clica em nao.
+- tapOn:
+    id: button-reconfigurar-configuracoes-cliente
+- assertVisible:
+    id: button-nao-reconfigurar-configuracoes-cliente
+- tapOn:
+    id: button-nao-reconfigurar-configuracoes-cliente
+
+# Clica para reconfigurar, valida modal de reconfiguracao e clica em sim.
+- tapOn:
+    id: button-reconfigurar-configuracoes-cliente
+- assertVisible:
+    id: button-sim-reconfigurar-configuracoes-cliente
+- tapOn:
+    id: button-sim-reconfigurar-configuracoes-cliente
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        id: button-sim-reconfigurar-configuracoes-cliente
+    commands:
+      - tapOn:
+          id: button-sim-reconfigurar-configuracoes-cliente
+      - waitForAnimationToEnd
+
+# Valida navegacao para tela inicial com botao ativar.
+- extendedWaitUntil:
+    visible:
+      id: button-ativar
+    timeout: 30000

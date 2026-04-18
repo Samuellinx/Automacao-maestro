@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+- runFlow: abrir-menu-smart-order.yaml
+- tapOn:
+    id: button-liberacao-menu-smart-order
+- extendedWaitUntil:
+    visible:
+      id: card-comanda-liberacao-01
+    timeout: 20000

@@ -1,0 +1,18 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Acessa tela de crédito, valida campos e navega de volta pro menu inicial
+- tapOn:
+    id: button-credito
+- assertVisible: Consulta de Crédito
+- assertVisible:
+    id: input-dados-cliente
+- assertVisible:
+    id: button-buscar-dados-cliente
+- assertVisible:
+    id: backbutton-credito
+
+#Navega de volta para o menu inicial
+- tapOn:
+    id: backbutton-credito

@@ -1,0 +1,15 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Login com usuario invalido
+- runFlow: ../_shared/preparar-login-local.yaml
+- tapOn:
+    id: button-usuario-login
+- eraseText
+- inputText: ${USER_LOGIN_LOCAL_INVALIDO}
+- tapOn:
+    id: button-senha-login
+- eraseText
+- inputText: ${PASS_LOGIN_LOCAL}
+- tapOn:
+    id: button-entrar-login
+- assertVisible: Nome de usuário e/ou senha inválidos!

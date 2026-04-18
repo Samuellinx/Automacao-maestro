@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/04 - Ativacao-local.yaml
+
+#Valida opção de ajuda dentro da tela de login
+- assertVisible: button-menu-ajuda-login
+- tapOn: button-menu-ajuda-login
+
+#Roda menu ajuda completo
+- runFlow: ../Uteis/Menu-ajuda.yaml

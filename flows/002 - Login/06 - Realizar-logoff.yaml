@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+- runFlow: ../002 - Login/01 - Login-local.yaml
+
+#Realiza logout
+- tapOn: button-logout
+- assertVisible: Deseja realmente sair?
+- tapOn: Sim

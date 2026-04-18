@@ -1,0 +1,39 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Navega pra tela de credito
+- tapOn: button-credito
+- tapOn:
+    id: input-dados-cliente
+
+#Pesquisa cliente
+- eraseText
+- inputText: SAMUEL
+- tapOn:
+    id: button-buscar-dados-cliente
+- tapOn:
+    id: button-buscar-dados-cliente
+- extendedWaitUntil:
+    visible: Resultado
+    timeout: 10000
+
+#Valida dados do cliente pesquisado
+- assertVisible: Clientes encontrados
+- assertVisible: cliente-credito-01
+- assertVisible:
+    id: button-fechar-clientes-encontrados
+
+#Seleciona segundo cliente da lista
+- tapOn: "169"
+
+#Valida dados do cliente selecionado
+- assertVisible: Crédito Geral
+- assertVisible: Disponível
+- assertVisible: Limite
+- assertVisible:
+    id: button-motoristas
+
+#Navega de volta para o menu inicial
+- tapOn:
+    id: backbutton-credito

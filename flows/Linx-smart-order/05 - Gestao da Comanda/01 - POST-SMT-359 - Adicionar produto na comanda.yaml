@@ -1,0 +1,13 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Adicionar produto na comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do botao de adicionar produto dentro da comanda.
+- tapOn:
+    id: button-adicionar-produto-comanda
+- tapOn:
+    id: primeiro-produto
+- tapOn:
+    id: button-valor-produto
+- assertVisible:
+    id: item-comanda-01

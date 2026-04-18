@@ -1,0 +1,5 @@
+appId: com.smartposv2
+---
+- runFlow: ../003 - Consulta/01 - Consulta-vendas.yaml
+- runFlow: ../003 - Consulta/02 - Consulta-produtos-listagem.yaml
+- runFlow: ../003 - Consulta/03 - Consulta-produtos-busca.yaml

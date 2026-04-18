@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-458 - Horario de lancamento dos itens na comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+- assertVisible:
+    id: table-detalhes-comanda-item-1-title
+- assertVisible:
+    id: table-detalhes-comanda-item-1-value

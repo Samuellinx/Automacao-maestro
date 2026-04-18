@@ -1,0 +1,26 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Acessa tela de suprimento, volta para tela inicial e acessa a tela de suprimento novamente
+- tapOn: button-suprimento
+- assertVisible: Suprimento
+- tapOn:
+    id: button-voltar-suprimento
+- tapOn: button-suprimento
+- assertVisible: Suprimento
+
+#Clica no input de valor a retirar e adiciona o valor de R$10
+- tapOn:
+    id: input-valor-suprir-suprimento
+- inputText: 10,00
+
+#Clica no campo Observação e adiciona o texto
+- tapOn:
+    id: input-observacao-suprimento
+- inputText: Suprimento teste automacao com valor
+- hideKeyboard
+
+#Confirma a emissão da sangria
+- tapOn: button-confirmar-suprimento
+

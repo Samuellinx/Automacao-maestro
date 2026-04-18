@@ -1,0 +1,7 @@
+appId: com.smartposv2
+---
+- runFlow: ../004 - Credito/01 - Credito-acesso-tela.yaml
+- runFlow: ../004 - Credito/02 - Credito-busca-clientes-encontrados.yaml
+- runFlow: ../004 - Credito/03 - Credito-consulta-detalhes-cliente.yaml
+- runFlow: ../004 - Credito/04 - Credito-motoristas-listagem.yaml
+- runFlow: ../004 - Credito/05 - Credito-limites-motorista.yaml

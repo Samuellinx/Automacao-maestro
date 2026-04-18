@@ -1,0 +1,28 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Acessa tela de sangria, volta para tela inicial e acessa a tela de sangria novamente
+- tapOn: button-sangria
+- assertVisible: Sangria
+- tapOn:
+    id: button-voltar-sangria
+- tapOn: button-sangria
+- assertVisible: Sangria
+
+#Clica no input de valor a retirar e adiciona o valor de R$10
+- tapOn:
+    id: input-valor-retirar-sangria
+- inputText: 10,00
+
+#Clica no campo Observação e adiciona o texto
+- tapOn:
+    id: input-observacao-sangria.label
+- inputText: Sangria teste automacao com valor
+- hideKeyboard
+
+#Confirma a emissão da sangria
+- tapOn: button-confirmar-sangria
+
+#Valida retorno de sucesso
+- assertVisible: Operação realizada com sucesso

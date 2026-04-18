@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Exibir carrinho vazio apos remocao de todos os itens
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: button-limpar-pedido-smart-order
+- tapOn: Sim
+- assertVisible:
+    id: empty-pedido-smart-order

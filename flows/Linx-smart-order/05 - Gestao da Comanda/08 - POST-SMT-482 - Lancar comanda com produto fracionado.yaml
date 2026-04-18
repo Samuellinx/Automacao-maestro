@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-482 - Lancar comanda com produto fracionado
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do produto fracionado.
+- tapOn:
+    id: button-produto-fracionado
+- tapOn:
+    id: button-valor-produto
+- assertVisible:
+    id: item-comanda-01

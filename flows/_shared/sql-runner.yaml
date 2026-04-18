@@ -1,0 +1,4 @@
+appId: com.smartposv2
+---
+- runScript:
+    file: ../../scripts/maestro/run_autosystem_actions.js

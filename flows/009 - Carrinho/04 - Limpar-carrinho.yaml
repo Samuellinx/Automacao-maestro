@@ -1,0 +1,32 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Inicia atendimento e adiciona produto no carrinho
+
+- assertVisible:
+    id: button-iniciar-atendimento
+- tapOn:
+    id: button-iniciar-atendimento
+
+# Adiciona e remove produto do carrinho
+- assertVisible: PRODUTOS
+- tapOn:
+    id: button-produtos
+- tapOn:
+    id: primeiro-produto
+- tapOn:
+    id: button-valor-produto
+- tapOn:
+    id: button-carrinho-atendimento
+- waitForAnimationToEnd
+
+- tapOn:
+    id: button-limpar-carrinho
+- tapOn: Confirmar
+- waitForAnimationToEnd
+- assertVisible: Lista Vazia!
+- tapOn:
+    id: backbutton-carrinho2
+- tapOn:
+    id: backbutton-atendimento

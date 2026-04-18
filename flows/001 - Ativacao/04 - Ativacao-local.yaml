@@ -1,0 +1,40 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Aguarda tela de ativação local
+- extendedWaitUntil:
+    visible:
+      id: input-cnpj-ativacao
+    timeout: 20000
+
+#Adiciona o CNPJ local
+- tapOn:
+    id: input-cnpj-ativacao
+- eraseText
+- inputText: ${CNPJ_LOCAL}
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+
+#Adiciona IP e porta do servidor local
+- tapOn:
+    id: input-ip-estacao
+- eraseText
+- inputText: ${IP_LOCAL}
+- tapOn:
+    id: input-porta-estacao
+- eraseText
+- inputText: ${PORTA_LOCAL}
+
+#navega de volta para a tela inicial, volta para a tela de IP e clica em conectar
+- hideKeyboard
+- tapOn:
+    id: button-voltar-configuracoes-third-step
+- hideKeyboard
+- tapOn:
+    id: button-ativar
+- tapOn:
+    id: button-conectar
+- runFlow: ../Uteis/Recuperar-erro-conexao-se-necessario.yaml

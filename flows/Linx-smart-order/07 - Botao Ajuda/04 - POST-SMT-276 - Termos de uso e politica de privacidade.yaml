@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-276 - Termos de uso e politica de privacidade
+- runFlow: ../_shared/abrir-ajuda.yaml
+- tapOn:
+    id: button-termos-de-uso
+- assertVisible:
+    id: backbutton-termos-de-uso

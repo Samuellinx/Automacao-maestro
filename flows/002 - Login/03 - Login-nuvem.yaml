@@ -1,0 +1,13 @@
+appId: com.smartposv2
+---
+- runFlow: ../001 - Ativacao/03 - Ativacao-nuvem.yaml
+
+#Adiciona usuario e senha da nuvem
+- tapOn: button-usuario-login
+- inputText: ${USER_LOGIN_NUVEM}
+- tapOn: button-senha-login
+- inputText: ${PASS_LOGIN_NUVEM}
+
+#Clica em entrar e confirma navegação para o menu inicial
+- tapOn: button-entrar-login
+- assertVisible: button-iniciar-atendimento

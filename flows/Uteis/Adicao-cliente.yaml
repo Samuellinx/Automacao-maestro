@@ -1,0 +1,58 @@
+appId: com.smartposv2
+---
+#Clica para adicionar cliente na tela do paymethods
+- tapOn:
+    id: button-adicionar-cliente-paymethods
+
+#Pesquisa pelo ciente
+- assertVisible: Cliente
+- tapOn:
+    id: input-adiciona-cliente
+- inputText: Samuel
+- tapOn:
+    id: button-adiciona-cliente
+
+#Seleciona o cliente pesquisado
+- tapOn: 118.299.559-42
+- tapOn:
+    id: button-adicionar-cliente
+
+#Pesquisa pea placa do cliente
+- tapOn:
+    id: button-buscar-placa-editar-cliente
+- assertVisible: Placa do Veículo
+- tapOn: ABC5432
+
+#Scrola a tela para baixo
+- swipe:
+    direction: UP
+
+#Pesquisa pelo motorista vinculado ao cliente e adiciona
+- tapOn:
+    id: button-buscar-motorista-editar-cliente
+- assertVisible: Motorista
+- tapOn: SAMUEL EVARISTO
+
+#Adiciona a senha do motorista
+- tapOn:
+    id: input-senha-autorizacao
+- inputText: ${PASS_DRIVER}
+- hideKeyboard
+- tapOn:
+    id: button-confirmar-autorizacao
+- tapOn:
+    id: button-confirmar-autorizacao
+
+#Adiciona o KM do cliente
+- swipe:
+    from:
+      id: input-editar-cliente-motorista.label
+    direction: DOWN
+- tapOn:
+    id: input-editar-cliente-km.label
+- inputText: '10000'
+- hideKeyboard
+
+#Confirma a adição do cliente
+- tapOn:
+    id: button-confirmar-editar-cliente

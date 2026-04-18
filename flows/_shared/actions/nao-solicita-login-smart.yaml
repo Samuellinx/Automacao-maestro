@@ -1,0 +1,7 @@
+appId: com.smartposv2
+env:
+  ACTIONS: "NaoSolicitaLoginSmart"
+  SQL_RESTART_SERVICE: "true"
+---
+- runScript:
+    file: ../../../scripts/maestro/run_autosystem_actions.js

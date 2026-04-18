@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Duplo clique botao "prosseguir"
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: button-prosseguir-pedido-smart-order
+- tapOn:
+    id: button-prosseguir-pedido-smart-order
+- waitForAnimationToEnd

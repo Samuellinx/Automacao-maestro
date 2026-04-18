@@ -1,0 +1,7 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Pesquisa de comandas pela camera
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- tapOn:
+    id: button-camera
+- waitForAnimationToEnd

@@ -1,0 +1,33 @@
+appId: com.smartposv2
+---
+#Desabilita caixa agrupado e caixa agrupado com senha para não impactar outros fluxos
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx-senha.yaml
+- runFlow: ../_shared/actions/desabilita-agrupamento-cx.yaml
+
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Inicia atendimento e adiciona produto no carrinho
+
+- assertVisible:
+    id: button-iniciar-atendimento
+- tapOn:
+    id: button-iniciar-atendimento
+
+# Adiciona e remove produto do carrinho
+- assertVisible:
+    id: button-produtos
+- tapOn:
+    id: button-produtos
+- tapOn:
+    id: primeiro-produto
+- tapOn:
+    id: button-valor-produto
+- runFlow: ../Uteis/Validar-alerta-atencao-entendi.yaml
+- tapOn:
+    id: button-carrinho-atendimento
+- waitForAnimationToEnd
+- tapOn:
+    id: button-remove-item-carrinho
+- tapOn: Confirmar
+- tapOn:
+    id: button-carrinho

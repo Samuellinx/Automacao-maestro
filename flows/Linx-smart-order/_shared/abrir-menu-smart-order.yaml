@@ -1,0 +1,18 @@
+appId: com.smartposv2
+---
+- runFlow: garantir-menu.yaml
+- runFlow:
+    when:
+      visible:
+        id: button-iniciar-atendimento
+    commands:
+      - tapOn:
+          id: button-comanda
+      - extendedWaitUntil:
+          visible:
+            id: container-menu-smart-order
+          timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: container-menu-smart-order
+    timeout: 20000

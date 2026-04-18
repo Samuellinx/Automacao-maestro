@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Manter sessao do usuario ao reabrir o aplicativo
+- runFlow: ../_shared/garantir-menu.yaml
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: button-iniciar-atendimento
+    timeout: 20000

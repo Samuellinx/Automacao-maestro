@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-405 - Acessar a tela Central de Ajuda
+- runFlow: ../_shared/abrir-ajuda.yaml
+- assertVisible:
+    id: backbutton-central-ajuda

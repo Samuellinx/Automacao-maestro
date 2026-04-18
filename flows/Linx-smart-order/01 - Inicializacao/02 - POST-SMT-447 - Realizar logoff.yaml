@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-447 - Realizar logoff
+- runFlow: ../_shared/garantir-menu.yaml
+- tapOn:
+    id: button-logout
+- tapOn: Sim
+- extendedWaitUntil:
+    visible:
+      id: button-usuario-login
+    timeout: 20000

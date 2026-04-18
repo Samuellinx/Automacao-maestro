@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-459 - Limpar itens do carrinho pelo botao "Limpar pedido"
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: button-limpar-pedido-smart-order
+- tapOn: Sim
+- assertVisible:
+    id: empty-pedido-smart-order

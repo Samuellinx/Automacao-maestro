@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+- runFlow:
+    when:
+      visible: "Atenção"
+    commands:
+      - assertVisible: "Atenção"
+      - tapOn:
+          text: "Entendi"
+      - waitForAnimationToEnd

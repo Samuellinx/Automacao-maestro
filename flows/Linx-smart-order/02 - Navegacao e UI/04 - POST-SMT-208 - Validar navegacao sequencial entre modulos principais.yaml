@@ -1,0 +1,17 @@
+appId: com.smartposv2
+---
+# POST-SMT-208 - Validar navegacao sequencial entre modulos principais
+- runFlow: ../_shared/abrir-produtos.yaml
+- tapOn:
+    id: button-voltar-produtos-smart-order
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- tapOn:
+    id: button-voltar-atendimentos-smart-order
+- runFlow: ../_shared/abrir-liberacao.yaml
+- tapOn:
+    id: button-voltar-liberacao-emergencial
+- runFlow: ../_shared/abrir-ajuda.yaml
+- tapOn:
+    id: backbutton-central-ajuda
+- assertVisible:
+    id: container-menu-smart-order

@@ -1,0 +1,11 @@
+appId: com.smartposv2
+---
+# POST-SMT-405 - Liberar Entrada
+- runFlow: ../_shared/abrir-liberacao.yaml
+- tapOn:
+    id: comanda-01
+# TODO: confirmar no app o testID do botao "Liberar entrada".
+- tapOn:
+    id: button-liberar-entrada
+- tapOn:
+    id: button-confirmar-dialog

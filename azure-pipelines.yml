@@ -1,0 +1,182 @@
+trigger:
+  branches:
+    include:
+      - 1.0.0
+
+pr:
+  branches:
+    include:
+      - 1.0.0
+
+schedules:
+  - cron: "0 6 * * *"
+    displayName: Regressivo diario
+    branches:
+      include:
+        - 1.0.0
+    always: true
+
+pool:
+  name: SmartPOS-Maestro-Windows
+
+variables:
+  - group: maestro-ci
+  - name: gitBashExe
+    value: C:\Program Files\Git\bin\bash.exe
+  - name: smokeSuite
+    value: vendas
+
+stages:
+  - stage: Validate
+    displayName: Validar ambiente
+    jobs:
+      - job: ValidateAgent
+        displayName: Validar agente e ferramentas
+        steps:
+          - checkout: self
+            clean: true
+            fetchDepth: 1
+
+          - powershell: |
+              if (-not (Test-Path "$(gitBashExe)")) {
+                throw "Git Bash nao encontrado em $(gitBashExe). Ajuste a variavel gitBashExe no YAML."
+              }
+              py -3 -m compileall scripts/agent
+              & "$(gitBashExe)" -lc "bash -n ./scripts/run.sh"
+            displayName: Validar scripts locais
+
+          - powershell: |
+              & "$(gitBashExe)" -lc "maestro --version"
+              & "$(gitBashExe)" -lc "adb version"
+              $adbDevices = & "$(gitBashExe)" -lc "adb devices"
+              $adbText = ($adbDevices -join "`n")
+              Write-Host $adbText
+              if ($adbText -notmatch "(?m)\tdevice`r?$") {
+                throw "Nenhum dispositivo ADB ativo foi encontrado para a pipeline."
+              }
+            displayName: Validar Maestro e device Android
+
+  - stage: Smoke
+    displayName: Smoke
+    dependsOn: Validate
+    jobs:
+      - job: SmokeSuite
+        displayName: Rodar smoke da suite principal
+        steps:
+          - checkout: self
+            clean: true
+            fetchDepth: 1
+
+          - powershell: |
+              & "$(gitBashExe)" -lc "./scripts/run.sh --report junit --report-out relatorios/smoke-$(smokeSuite).xml suite $(smokeSuite)"
+            displayName: Rodar smoke
+            env:
+              USER_LOGIN_LOCAL: $(USER_LOGIN_LOCAL)
+              PASS_LOGIN_LOCAL: $(PASS_LOGIN_LOCAL)
+              USER_LOGIN_LOCAL_INVALIDO: $(USER_LOGIN_LOCAL_INVALIDO)
+              PASS_LOGIN_LOCAL_INVALIDO: $(PASS_LOGIN_LOCAL_INVALIDO)
+              ID_LOGIN_LOCAL: $(ID_LOGIN_LOCAL)
+              CNPJ_LOCAL: $(CNPJ_LOCAL)
+              IP_LOCAL: $(IP_LOCAL)
+              IP_LOCAL_ERRADO: $(IP_LOCAL_ERRADO)
+              PORTA_LOCAL: $(PORTA_LOCAL)
+              PASS_HOMOLOGACAO: $(PASS_HOMOLOGACAO)
+              CNPJ_NUVEM: $(CNPJ_NUVEM)
+              USER_LOGIN_NUVEM: $(USER_LOGIN_NUVEM)
+              PASS_LOGIN_NUVEM: $(PASS_LOGIN_NUVEM)
+              USER_CAIXA_AGRUPADO: $(USER_CAIXA_AGRUPADO)
+              PASS_CAIXA_AGRUPADO: $(PASS_CAIXA_AGRUPADO)
+              PASS_DRIVER: $(PASS_DRIVER)
+              AS3_HOST: $(AS3_HOST)
+              AS3_DB: $(AS3_DB)
+              AS3_USER: $(AS3_USER)
+              AS3_PASSWORD: $(AS3_PASSWORD)
+              AS3_PORT: $(AS3_PORT)
+              SQL_BRIDGE_HOST: $(SQL_BRIDGE_HOST)
+              SQL_BRIDGE_PORT: $(SQL_BRIDGE_PORT)
+              SERVICE_PROCESS_NAME: $(SERVICE_PROCESS_NAME)
+              SERVICE_START_CMD: $(SERVICE_START_CMD)
+              SERVICE_START_CWD: $(SERVICE_START_CWD)
+              SERVICE_START_WAIT_MS: $(SERVICE_START_WAIT_MS)
+              SERVICE_START_WAIT_HOST: $(SERVICE_START_WAIT_HOST)
+              SERVICE_START_WAIT_PORT: $(SERVICE_START_WAIT_PORT)
+              APK_DRIVE_FOLDER_URL: $(APK_DRIVE_FOLDER_URL)
+
+          - task: PublishTestResults@2
+            displayName: Publicar resultados JUnit
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: relatorios/*.xml
+              failTaskOnFailedTests: true
+              testRunTitle: Smoke Maestro
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publicar artefatos do smoke
+            condition: always()
+            inputs:
+              targetPath: relatorios
+              artifact: relatorios-smoke
+
+  - stage: Regressivo
+    displayName: Regressivo noturno
+    dependsOn: Smoke
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Schedule'))
+    jobs:
+      - job: RegressivoCompleto
+        displayName: Rodar regressivo completo
+        steps:
+          - checkout: self
+            clean: true
+            fetchDepth: 1
+
+          - powershell: |
+              & "$(gitBashExe)" -lc "./scripts/run.sh --report junit --report-out relatorios/regressivo.xml regressivo"
+            displayName: Rodar regressivo
+            env:
+              USER_LOGIN_LOCAL: $(USER_LOGIN_LOCAL)
+              PASS_LOGIN_LOCAL: $(PASS_LOGIN_LOCAL)
+              USER_LOGIN_LOCAL_INVALIDO: $(USER_LOGIN_LOCAL_INVALIDO)
+              PASS_LOGIN_LOCAL_INVALIDO: $(PASS_LOGIN_LOCAL_INVALIDO)
+              ID_LOGIN_LOCAL: $(ID_LOGIN_LOCAL)
+              CNPJ_LOCAL: $(CNPJ_LOCAL)
+              IP_LOCAL: $(IP_LOCAL)
+              IP_LOCAL_ERRADO: $(IP_LOCAL_ERRADO)
+              PORTA_LOCAL: $(PORTA_LOCAL)
+              PASS_HOMOLOGACAO: $(PASS_HOMOLOGACAO)
+              CNPJ_NUVEM: $(CNPJ_NUVEM)
+              USER_LOGIN_NUVEM: $(USER_LOGIN_NUVEM)
+              PASS_LOGIN_NUVEM: $(PASS_LOGIN_NUVEM)
+              USER_CAIXA_AGRUPADO: $(USER_CAIXA_AGRUPADO)
+              PASS_CAIXA_AGRUPADO: $(PASS_CAIXA_AGRUPADO)
+              PASS_DRIVER: $(PASS_DRIVER)
+              AS3_HOST: $(AS3_HOST)
+              AS3_DB: $(AS3_DB)
+              AS3_USER: $(AS3_USER)
+              AS3_PASSWORD: $(AS3_PASSWORD)
+              AS3_PORT: $(AS3_PORT)
+              SQL_BRIDGE_HOST: $(SQL_BRIDGE_HOST)
+              SQL_BRIDGE_PORT: $(SQL_BRIDGE_PORT)
+              SERVICE_PROCESS_NAME: $(SERVICE_PROCESS_NAME)
+              SERVICE_START_CMD: $(SERVICE_START_CMD)
+              SERVICE_START_CWD: $(SERVICE_START_CWD)
+              SERVICE_START_WAIT_MS: $(SERVICE_START_WAIT_MS)
+              SERVICE_START_WAIT_HOST: $(SERVICE_START_WAIT_HOST)
+              SERVICE_START_WAIT_PORT: $(SERVICE_START_WAIT_PORT)
+              APK_DRIVE_FOLDER_URL: $(APK_DRIVE_FOLDER_URL)
+
+          - task: PublishTestResults@2
+            displayName: Publicar resultados JUnit do regressivo
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: relatorios/*.xml
+              failTaskOnFailedTests: true
+              testRunTitle: Regressivo Maestro
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publicar artefatos do regressivo
+            condition: always()
+            inputs:
+              targetPath: relatorios
+              artifact: relatorios-regressivo

@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-276 - Sobre
+- runFlow: ../_shared/abrir-ajuda.yaml
+- tapOn:
+    id: button-sobre-o-sistema
+- assertVisible:
+    id: backbutton-sobre-o-sistema

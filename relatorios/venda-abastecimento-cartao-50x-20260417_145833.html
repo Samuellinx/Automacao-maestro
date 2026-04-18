@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Venda abastecimento cartao - 50 execucoes</title>
+  <style>
+    :root {
+      color: #172026;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+    }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f4f6f8;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d9e0e7;
+      border-radius: 8px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: #5b6875;
+      font-size: 13px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .metric {
+      border: 1px solid #d9e0e7;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .metric span {
+      color: #5b6875;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .metadata {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .metadata th {
+      width: 180px;
+      text-align: left;
+      color: #5b6875;
+      font-weight: 600;
+      padding: 6px 10px 6px 0;
+      vertical-align: top;
+    }
+    .metadata td {
+      padding: 6px 0;
+      word-break: break-word;
+    }
+    table.results {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .results th,
+    .results td {
+      border-bottom: 1px solid #d9e0e7;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .results th {
+      color: #5b6875;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.ok {
+      background: #dff4e7;
+      color: #146c2e;
+    }
+    .badge.failed {
+      background: #fde2e1;
+      color: #9f1d1d;
+    }
+    .badge.neutral {
+      background: #eef2f6;
+      color: #44515f;
+    }
+    tr.failed td {
+      background: #fff7f7;
+    }
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      main {
+        max-width: none;
+        border: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Venda abastecimento cartao - 50 execucoes</h1>
+    <p class="subtitle">Relatorio consolidado gerado ao final do loop de vendas.</p>
+
+    <section class="summary">
+      <div class="metric"><strong>50</strong><span>Planejadas</span></div>
+      <div class="metric"><strong>0</strong><span>Passaram</span></div>
+      <div class="metric"><strong>0</strong><span>Falharam</span></div>
+      <div class="metric"><strong>2m 30s</strong><span>Tempo total</span></div>
+    </section>
+
+    <table class="metadata">
+      <tr><th>Fluxo</th><td>flows/010 - Vendas/06 - Venda-abastecimento-cartao.yaml</td></tr>
+      <tr><th>Setup</th><td>flows/Uteis/Setup-inteligente.yaml</td></tr>
+      <tr><th>Inicio</th><td>2026-04-17 14:58:33</td></tr>
+      <tr><th>Fim</th><td>2026-04-17 15:01:03</td></tr>
+      <tr><th>Runner args</th><td>--fast</td></tr>
+      <tr><th>Falhas</th><td>Nenhuma</td></tr>
+    </table>
+
+    <table class="results">
+      <thead>
+        <tr>
+          <th>Etapa</th>
+          <th>Status</th>
+          <th>Inicio</th>
+          <th>Fim</th>
+          <th>Duracao</th>
+          <th>Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr class="failed">
+        <td>Preparacao</td>
+        <td><span class="badge failed">FALHOU</span></td>
+        <td>2026-04-17 14:58:33</td>
+        <td>2026-04-17 15:01:02</td>
+        <td>2m 29s</td>
+        <td>flows/Uteis/Setup-inteligente.yaml</td>
+      </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

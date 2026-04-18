@@ -1,0 +1,37 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Acessa botão configurações
+- assertVisible: button-configuracoes
+- tapOn: button-configuracoes
+- waitForAnimationToEnd
+
+#Clica em ok caso mensagem de "Novas configurações detectadas apareça"
+- runFlow:
+    when:
+      visible: Atenção
+    commands:
+      - tapOn:
+          text: "Entendi"
+      - waitForAnimationToEnd
+
+#Acessa menu configurações, volta para a tela inicial e acessa novamente
+- tapOn: button-configuracoes
+- assertVisible: Configurações
+- tapOn: backbutton-configuracoes-cliente
+- tapOn: button-configuracoes
+
+#Clica para reconfigurar, valida modal de reconfiguração e clica em não
+- tapOn: button-reconfigurar-configuracoes-cliente
+- assertVisible: ATENÇÃO
+- tapOn: button-nao-reconfigurar-configuracoes-cliente
+
+#Clica para reconfigurar, valida modal de reconfiguração e clica em sim
+- tapOn: button-reconfigurar-configuracoes-cliente
+- assertVisible: ATENÇÃO
+- tapOn: button-sim-reconfigurar-configuracoes-cliente
+
+#Valida navegação para tela inicial com botão ativar
+- assertVisible: button-ativar

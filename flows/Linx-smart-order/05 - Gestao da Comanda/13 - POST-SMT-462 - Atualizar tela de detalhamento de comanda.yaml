@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-462 - Atualizar tela de detalhamento de comanda
+- runFlow: ../_shared/abrir-comanda.yaml
+# TODO: confirmar no app o testID do refresh da tela de detalhamento.
+- tapOn:
+    id: button-atualizar-comanda
+- waitForAnimationToEnd

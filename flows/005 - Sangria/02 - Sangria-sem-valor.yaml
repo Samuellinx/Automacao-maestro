@@ -1,0 +1,25 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Acessa tela de sangria, volta para tela inicial e acessa a tela de sangria novamente
+- tapOn: button-sangria
+- assertVisible: Sangria
+- tapOn:
+    id: button-voltar-sangria
+- tapOn: button-sangria
+- assertVisible: Sangria
+
+#Clica no campo Observação e adiciona o texto
+- tapOn:
+    id: input-observacao-sangria.label
+- inputText: Sangria teste automacao sem valor
+- hideKeyboard
+
+#Confirma a emissão da sangria
+- tapOn: button-confirmar-sangria
+
+#Valida retorno de erro por conta do valor
+- assertVisible: O valor deve ser maior que R$0,00
+- tapOn:
+    id: button-voltar-sangria

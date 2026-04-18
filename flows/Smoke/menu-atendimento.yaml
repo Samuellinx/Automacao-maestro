@@ -1,0 +1,5 @@
+appId: com.smartposv2
+---
+- runFlow: ../008 - Menu-atendimento/01 - Loading-bicos-abastecimentos.yaml
+- runFlow: ../008 - Menu-atendimento/02 - Login-caixa-agrupado.yaml
+- runFlow: ../008 - Menu-atendimento/03 - Login-caixa-agrupado-senha.yaml

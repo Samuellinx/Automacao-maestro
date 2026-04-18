@@ -1,0 +1,56 @@
+appId: com.smartposv2
+---
+# Tenta recuperar telas conhecidas de erro de conexao sem interferir no fluxo normal.
+- runFlow:
+    when:
+      visible: "Tentar novamente"
+    commands:
+      - tapOn: "Tentar novamente"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: button-validar-dados-conexao
+    commands:
+      - tapOn:
+          id: button-validar-dados-conexao
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: container-teste-conexao
+    commands:
+      - runFlow:
+          when:
+            visible:
+              id: button-validar-dados-conexao
+          commands:
+            - tapOn:
+                id: button-validar-dados-conexao
+            - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "Internet pode estar indisponível"
+    commands:
+      - runFlow:
+          when:
+            visible: "Tentar novamente"
+          commands:
+            - tapOn: "Tentar novamente"
+            - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "Desculpe, não foi possível conectar ao serviço de integração."
+    commands:
+      - runFlow:
+          when:
+            visible:
+              id: button-conectar
+          commands:
+            - tapOn:
+                id: button-conectar
+            - waitForAnimationToEnd

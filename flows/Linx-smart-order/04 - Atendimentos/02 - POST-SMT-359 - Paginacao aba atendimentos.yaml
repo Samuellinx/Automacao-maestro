@@ -1,0 +1,10 @@
+appId: com.smartposv2
+---
+# POST-SMT-359 - Paginacao aba atendimentos
+- runFlow: ../_shared/abrir-atendimentos.yaml
+- scrollUntilVisible:
+    element:
+      id: comanda-05
+    direction: DOWN
+- assertVisible:
+    id: comanda-05

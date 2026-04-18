@@ -1,0 +1,1 @@
+insert into caixa (data, turno, conta, pessoa, usuario, empresa, abertura) values (now(),(select coalesce(max(turno),0)+1 from caixa GROUP by caixa.data order by caixa.data desc limit 1), '1.1.2.1', '3509476', 'Samuel', '1', now());

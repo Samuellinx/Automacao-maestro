@@ -1,0 +1,152 @@
+Ativacao
+./scripts/run.sh teste "flows/001 - Ativacao/01 - Ativacao-invalida.yaml"
+./scripts/run.sh teste "flows/001 - Ativacao/02 - Ativacao-homologacao.yaml"
+./scripts/run.sh teste "flows/001 - Ativacao/03 - Ativacao-Nuvem.yaml"
+./scripts/run.sh teste "flows/001 - Ativacao/04 - Ativacao-local.yaml"
+./scripts/run.sh teste "flows/001 - Ativacao/05 - Ativacao-login-desabilitado.yaml"
+./scripts/run.sh teste "flows/001 - Ativacao/06 - Ativacao-login-habilitado.yaml"
+
+Login
+./scripts/run.sh teste "flows/002 - Login/01 - Login-local.yaml"
+./scripts/run.sh teste "flows/002 - Login/02 - Opcao-nao-estou-conseguindo-acessar.yaml"
+./scripts/run.sh teste "flows/002 - Login/03 - Login-nuvem.yaml"
+./scripts/run.sh teste "flows/002 - Login/04 - Login-com-usuario-invalido.yaml"
+./scripts/run.sh teste "flows/002 - Login/05 - Login-com-id-de-usuario.yaml"
+./scripts/run.sh teste "flows/002 - Login/06 - Realizar-logoff.yaml"
+
+Consulta
+./scripts/run.sh teste "flows/003 - Consulta/01 - Consulta-vendas.yaml"
+./scripts/run.sh teste "flows/003 - Consulta/02 - Consulta-produtos-listagem.yaml"
+./scripts/run.sh teste "flows/003 - Consulta/03 - Consulta-produtos-busca.yaml"
+
+Credito
+./scripts/run.sh teste "flows/004 - Credito/01 - Credito-acesso-tela.yaml"
+./scripts/run.sh teste "flows/004 - Credito/02 - Credito-busca-clientes-encontrados.yaml"
+./scripts/run.sh teste "flows/004 - Credito/03 - Credito-consulta-detalhes-cliente.yaml"
+./scripts/run.sh teste "flows/004 - Credito/04 - Credito-motoristas-listagem.yaml"
+./scripts/run.sh teste "flows/004 - Credito/05 - Credito-limites-motorista.yaml"
+
+Sangria
+./scripts/run.sh teste "flows/005 - Sangria/01 - Sangria-completa.yaml"
+./scripts/run.sh teste "flows/005 - Sangria/02 - Sangria-sem-valor.yaml"
+
+Suprimento
+./scripts/run.sh teste "flows/006 - Suprimento/01 - Suprimento-completo.yaml"
+./scripts/run.sh teste "flows/006 - Suprimento/02 - Suprimento-sem-valor.yaml"
+
+Configuracoes
+./scripts/run.sh teste "flows/007 - Configuracoes/01 - Reconfigurar.yaml"
+
+Menu-atendimento
+./scripts/run.sh teste "flows/008 - Menu-atendimento/01 - Loading-bicos-abastecimentos.yaml"
+./scripts/run.sh teste "flows/008 - Menu-atendimento/02 - Login-caixa-agrupado.yaml"
+./scripts/run.sh teste "flows/008 - Menu-atendimento/03 - Login-caixa-agrupado-senha.yaml"
+
+Carrinho
+./scripts/run.sh teste "flows/009 - Carrinho/01 - Adiciona-produto.yaml"
+./scripts/run.sh teste "flows/009 - Carrinho/02 - Adiciona-abastecimento.yaml"
+./scripts/run.sh teste "flows/009 - Carrinho/03 - Adiciona-comanda.yaml"
+./scripts/run.sh teste "flows/009 - Carrinho/04 - Limpar-carrinho.yaml"
+
+Vendas
+./scripts/run.sh teste "flows/010 - Vendas/01 - Venda-produto-dinheiro.yaml"
+./scripts/run.sh teste "flows/010 - Vendas/02 - Venda-produto-cliente.yaml"
+./scripts/run.sh teste "flows/010 - Vendas/03 - Venda-produto-notaPrazo.yaml"
+./scripts/run.sh teste "flows/010 - Vendas/04 - Venda-abastecimento-dinheiro.yaml"
+./scripts/run.sh teste "flows/010 - Vendas/05 - Venda-abastecimento-notaPrazo.yaml"
+
+Uteis
+./scripts/run.sh teste "flows/Uteis/Abertura-de-caixa.yaml"
+./scripts/run.sh teste "flows/Uteis/Adicao-cliente.yaml"
+./scripts/run.sh teste "flows/Uteis/clearState.yaml"
+./scripts/run.sh teste "flows/Uteis/Fechamento-de-caixa.yaml"
+./scripts/run.sh teste "flows/Uteis/Menu-ajuda.yaml"
+./scripts/run.sh teste "flows/Uteis/Reset.yaml"
+./scripts/run.sh teste "flows/Uteis/Setup-inteligente.yaml"
+./scripts/run.sh teste "flows/Uteis/Timeout-conexao.yaml"
+
+Smoke (suites)
+./scripts/run.sh suite ativacao
+./scripts/run.sh suite login
+./scripts/run.sh suite consulta
+./scripts/run.sh suite credito
+./scripts/run.sh suite sangria
+./scripts/run.sh suite suprimento
+./scripts/run.sh suite configuracoes
+./scripts/run.sh suite menu-atendimento
+./scripts/run.sh suite carrinho
+./scripts/run.sh suite vendas
+./scripts/run.sh suite linx-smart-order
+
+Regressivo (suite completa)
+./scripts/report-pdf.sh.sh --show-actions regressivo
+
+Modo rapido
+./scripts/run.sh --fast teste "flows/001 - Ativacao/01 - Ativacao-invalida.yaml"
+./scripts/run.sh --fast suite vendas
+./scripts/run.sh --show-actions --fast regressivo
+
+Modo ultra-rapido
+./scripts/run.sh --ultra-fast teste "flows/001 - Ativacao/01 - Ativacao-invalida.yaml"
+./scripts/run.sh --ultra-fast suite vendas
+./scripts/run.sh --ultra-fast regressivo
+./scripts/ultra-fast-html.sh suite vendas
+./scripts/ultra-fast-html.sh regressivo
+./scripts/ultra-fast-pdf.sh suite vendas
+./scripts/ultra-fast-pdf.sh --show-actions suite carrinho regressivo
+
+Relatorios
+./scripts/report-pdf.sh regressivo
+
+SQL direto
+py scripts/autosystem.py exec --sql "select 1"
+py scripts/autosystem.py exec --sql "update tabela set coluna = 'valor' where id = 1"
+py scripts/autosystem.py --host localhost --db SmartPOS_automacao --user postgres --password postgres --port 5432 exec --sql "select 1"
+
+SQL direto (arquivos)
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/AberturaCaixa__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/AtivaProdutosSemEAN__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/AtivaRegradePreco__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/BaixaCombustivelDataDesabilitado__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/BaixaCombustivelDataHabilitado__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/BloqueioRegradePreco__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/BloqueioRegradePreco__02.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaAgrupamentoCx__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaAgrupamentoCxSenha__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaCombustivel__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaFormaOutras__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaFormaPagtoDinheiro__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaFormaPagtoPrazo__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesabilitaProdutos__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/DesativaProdutosSemEAN__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/EstoqueNegativoProdutoNao__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/EstoqueNegativoProdutoSim__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/FechamentoCaixa__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaAgrupamentoCx__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaAgrupamentoCxSenha__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaCombustivel__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaFormaOutrasPix__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaFormaPagtoDinheiro__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaFormaPagtoQRLinx__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaFormasPagtos__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/HabilitaProdutos__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/InserirCombustivel__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/NaoPermiteEstoqueNegativo__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/NaoPermiteEstoqueNegativo__02.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/NaoSolicitaLoginSmart__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/NaoSolicitaLoginSmart__02.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/PermiteEstoqueNegativo__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/SolicitaLoginSmart__01.sql)"
+py scripts/autosystem.py exec --sql "$(cat scripts/sql/SolicitaLoginSmart__02.sql)"
+
+
+Abrir bugs automação 
+
+  Descrição- Ao realizar o teste "Login-caixa-agrupado" pela automação do SmartPOS, foi encontrado bug na rotina de abertura e fechamento da tela de identificação do operador.
+
+  Teste realizado - Abrir a tela de identificação, fechar pelo handler arrastando para baixo e reabrir a tela novamente.
+
+  Resultado esperado - Tela de identificação do operador reaberta corretamente.
+
+
+  Resultado obtido - Tela de identificação não é reaberta.rição

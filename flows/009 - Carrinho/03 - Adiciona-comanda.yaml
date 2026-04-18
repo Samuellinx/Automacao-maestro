@@ -1,0 +1,31 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+- assertVisible:
+    id: button-iniciar-atendimento
+- tapOn:
+    id: button-iniciar-atendimento
+#Adiciona e remove comandas do carrinho
+- assertVisible:
+    id: button-comandas
+- tapOn:
+    id: button-comandas
+- tapOn:
+    id: comanda-01
+- runFlow: ../Uteis/Validar-alerta-atencao-entendi.yaml
+- runFlow:
+    when:
+      visible:
+        id: button-carrinho-atendimento
+    commands:
+      - tapOn:
+          id: button-carrinho-atendimento
+      - waitForAnimationToEnd
+- assertVisible:
+    id: button-prosseguir-carrinho
+- tapOn:
+    id: button-remove-item-carrinho
+- tapOn: Confirmar
+- tapOn:
+    id: button-carrinho

@@ -1,0 +1,48 @@
+appId: com.smartposv2
+---
+#Menu ajuda
+- tapOn: backbutton-central-ajuda
+- tapOn: button-menu-ajuda-login
+- assertVisible: Termos de Uso e Política de Privacidade
+- tapOn: Termos de Uso e Política de Privacidade
+- tapOn: backbutton-termos-de-uso
+
+#Sobre o sistema e empresa desenvolvedora
+- assertVisible: Sobre o Sistema e Empresa Desenvolvedora
+- tapOn: Sobre o Sistema e Empresa Desenvolvedora
+- tapOn: backbutton-sobre-o-sistema
+
+#Exportar logs
+- assertVisible: Exportar Arquivo de Logs do Sistema
+- tapOn: Exportar Arquivo de Logs do Sistema
+- assertVisible: Deseja exportar o log do sistema? Atenção, esse processo pode demorar!
+- tapOn: NÃO
+- tapOn: Exportar Arquivo de Logs do Sistema
+- tapOn: SIM
+- runFlow:
+    when:
+      visible: Não existem arquivos para exportação no momento. Continue utilizando o aplicativo e tente novamente mais tarde.
+    commands:
+      - tapOn: OK
+
+#Testes de conexão + informações sobre os testes
+- swipe:
+    from:
+      text: Sobre o Sistema e Empresa Desenvolvedora
+    direction: LEFT
+- assertVisible: Testes de conexão
+- tapOn: Testes de conexão
+- tapOn: button-teste-conexao-internet
+- tapOn: button-teste-conexao-ip
+- tapOn: button-teste-conexao-servico
+- assertVisible: button-info-teste-conexao
+- tapOn: button-info-teste-conexao
+- swipe:
+    direction: UP
+- swipe:
+    direction: DOWN
+- tapOn: backbutton-mais-informacoes
+- tapOn: button-fechar-modal-teste-conexao
+
+#Backbutton central de ajuda
+- tapOn: backbutton-central-ajuda

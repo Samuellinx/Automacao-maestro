@@ -1,0 +1,14 @@
+appId: com.smartposv2
+---
+# POST-SMT-449 - Validar area de toque dos botoes e menus principais
+- runFlow: ../_shared/abrir-menu-smart-order.yaml
+- tapOn:
+    id: button-produtos-menu-smart-order
+- tapOn:
+    id: button-voltar-produtos-smart-order
+- tapOn:
+    id: button-ajuda-menu-smart-order
+- tapOn:
+    id: backbutton-central-ajuda
+- assertVisible:
+    id: container-menu-smart-order

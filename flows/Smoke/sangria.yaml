@@ -1,0 +1,4 @@
+appId: com.smartposv2
+---
+- runFlow: ../005 - Sangria/01 - Sangria-completa.yaml
+- runFlow: ../005 - Sangria/02 - Sangria-sem-valor.yaml

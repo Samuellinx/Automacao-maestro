@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# Chama a recuperacao pesada apenas na tela de timeout por perda de conexao.
+- runFlow:
+    when:
+      visible: "Desculpe, não foi possível conectar ao serviço de integração."
+    commands:
+      - runFlow: Recuperar-erro-conexao.yaml

@@ -1,0 +1,8 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Atualizar total do carrinho ao alterar quantidade
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- tapOn:
+    id: item-pedido-01-smart-order-button-increment
+- assertVisible:
+    id: valor-total-pedido-smart-order

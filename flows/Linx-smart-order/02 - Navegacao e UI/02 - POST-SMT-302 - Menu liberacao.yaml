@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-302 - Menu liberacao
+- runFlow: ../_shared/abrir-liberacao.yaml
+- assertVisible:
+    id: card-comanda-liberacao-01

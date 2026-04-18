@@ -1,0 +1,6 @@
+appId: com.smartposv2
+---
+# POST-SMT-448 - Adicionar produto sem comanda selecionada
+- runFlow: ../_shared/abrir-carrinho-com-produto.yaml
+- assertVisible:
+    id: title-pedido-smart-order

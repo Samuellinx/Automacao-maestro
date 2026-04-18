@@ -1,0 +1,9 @@
+appId: com.smartposv2
+---
+# POST-SMT-326 - Exportacao de logs para monitoria
+- runFlow: ../_shared/abrir-ajuda.yaml
+# TODO: confirmar no app o testID do botao de exportacao de logs.
+- tapOn:
+    id: button-exportar-log-sistema
+- tapOn:
+    id: button-confirmar-dialog

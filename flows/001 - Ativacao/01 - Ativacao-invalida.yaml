@@ -1,0 +1,12 @@
+appId: com.smartposv2
+---
+- launchApp:
+    clearState: true
+
+#Valida exibição da tela de ativação e clica em ativar
+- assertVisible: button-ativar
+- tapOn: button-ativar
+
+#Valida mensagem de erro para ativação com CNPJ vazio e clica em ok
+- assertVisible: "Informe o campo CNPJ."
+- tapOn: OK

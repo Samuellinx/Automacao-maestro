@@ -1,0 +1,55 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+#Inicia atendimento e adiciona produto no carrinho
+- tapOn:
+    id: button-iniciar-atendimento
+- assertVisible: Atendimento
+
+# Adiciona produto no carrinho
+- assertVisible:
+    id: button-produtos
+- tapOn:
+    id: button-produtos
+- tapOn:
+    id: primeiro-produto
+- tapOn:
+    id: button-valor-produto
+- tapOn:
+    id: button-carrinho-atendimento
+
+#Navega do carrinho pro paymethods
+- assertVisible: Carrinho
+- tapOn:
+    id: button-prosseguir-carrinho
+- runFlow:
+    when:
+      visible: Deseja informar um voucher de desconto?
+    commands:
+      - tapOn:
+          id: button-nao-voucher
+
+#Paymethods > finalização de venda com dinheiro
+- assertVisible: Valor total a pagar
+
+# chamada do fluxo de adição de cliente dentro do fluxo de venda
+- runFlow: ../Uteis/Adicao-cliente.yaml
+
+- tapOn: DINHEIRO
+- tapOn: Efetuar pagamento
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: Regra de Preço
+    commands:
+      - tapOn: Confirmar
+- tapOn: Confirmar
+
+#Paysucess
+- assertVisible: Sucesso!
+- tapOn: Novo Atendimento
+
+#Voltar da tela de atendimento
+- tapOn:
+    id: backbutton-atendimento

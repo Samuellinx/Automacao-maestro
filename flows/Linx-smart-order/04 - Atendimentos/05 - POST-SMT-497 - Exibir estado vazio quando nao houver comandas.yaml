@@ -1,0 +1,7 @@
+appId: com.smartposv2
+---
+# POST-SMT-497 - Exibir estado vazio quando nao houver comandas
+- runFlow: ../_shared/abrir-atendimentos.yaml
+# TODO: confirmar no app o testID do estado vazio da lista de comandas.
+- assertVisible:
+    id: empty-state-comandas

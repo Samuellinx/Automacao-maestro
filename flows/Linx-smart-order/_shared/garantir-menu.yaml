@@ -1,0 +1,124 @@
+appId: com.smartposv2
+---
+# Garante app ativado/logado e parado no menu principal.
+- runFlow: preparar-ambiente-smart-order.yaml
+- launchApp
+- waitForAnimationToEnd
+- runFlow: ../../Uteis/Recuperar-erro-conexao-se-necessario.yaml
+- runFlow:
+    when:
+      visible:
+        id: button-fechar-modal-teste-conexao
+    commands:
+      - tapOn:
+          id: button-fechar-modal-teste-conexao
+- runFlow:
+    when:
+      visible:
+        id: backbutton-mais-informacoes
+    commands:
+      - tapOn:
+          id: backbutton-mais-informacoes
+- runFlow:
+    when:
+      visible:
+        id: backbutton-termos-de-uso
+    commands:
+      - tapOn:
+          id: backbutton-termos-de-uso
+- runFlow:
+    when:
+      visible:
+        id: backbutton-sobre-o-sistema
+    commands:
+      - tapOn:
+          id: backbutton-sobre-o-sistema
+- runFlow:
+    when:
+      visible:
+        id: backbutton-central-ajuda
+    commands:
+      - tapOn:
+          id: backbutton-central-ajuda
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-detalhes-comanda
+    commands:
+      - tapOn:
+          id: button-voltar-detalhes-comanda
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-atendimentos-smart-order
+    commands:
+      - tapOn:
+          id: button-voltar-atendimentos-smart-order
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-produtos-smart-order
+    commands:
+      - tapOn:
+          id: button-voltar-produtos-smart-order
+- runFlow:
+    when:
+      visible:
+        id: button-voltar-liberacao-emergencial
+    commands:
+      - tapOn:
+          id: button-voltar-liberacao-emergencial
+- runFlow:
+    when:
+      visible:
+        id: input-cnpj-ativacao
+    commands:
+      - tapOn:
+          id: input-cnpj-ativacao
+      - eraseText
+      - inputText: ${CNPJ_LOCAL}
+      - hideKeyboard
+      - tapOn:
+          id: button-ativar
+      - tapOn:
+          id: input-ip-estacao
+      - eraseText
+      - inputText: ${IP_LOCAL}
+      - tapOn:
+          id: input-porta-estacao
+      - eraseText
+      - inputText: ${PORTA_LOCAL}
+      - tapOn:
+          id: button-voltar-configuracoes-third-step
+      - hideKeyboard
+      - tapOn:
+          id: button-ativar
+      - tapOn:
+          id: button-conectar
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        id: button-usuario-login
+    commands:
+      - tapOn:
+          id: button-usuario-login
+      - eraseText
+      - inputText: ${USER_LOGIN_LOCAL}
+      - tapOn:
+          id: button-senha-login
+      - eraseText
+      - inputText: ${PASS_LOGIN_LOCAL}
+      - tapOn:
+          id: button-entrar-login
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: button-iniciar-atendimento
+    commands:
+      - runFlow: ../../Uteis/Recuperar-erro-conexao-se-necessario.yaml
+      - extendedWaitUntil:
+          visible:
+            id: button-iniciar-atendimento
+          timeout: 60000

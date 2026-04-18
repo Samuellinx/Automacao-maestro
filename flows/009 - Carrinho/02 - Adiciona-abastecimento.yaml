@@ -1,0 +1,29 @@
+appId: com.smartposv2
+---
+- runFlow: ../Uteis/Setup-inteligente.yaml
+
+- assertVisible:
+    id: button-iniciar-atendimento
+- tapOn:
+    id: button-iniciar-atendimento
+#Adiciona combustível do carrinho
+- assertVisible:
+    id: button-abastecimentos
+- tapOn:
+    id: button-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: button-fechar-abastecimentos
+- tapOn:
+    id: button-listar-todos-abastecimentos
+- tapOn:
+    id: abastecimentos01
+- waitForAnimationToEnd
+
+#Remove o abastecimento do carrinho
+- tapOn:
+    id: button-remove-item-carrinho
+- tapOn: Confirmar
+- tapOn:
+    id: button-carrinho
